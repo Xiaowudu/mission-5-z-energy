@@ -1,0 +1,32 @@
+.header {
+  background-color: #1E196A;
+  height: 138px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 20px 0 20px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.header-logo {
+  height: 100px;
+  width: auto;
+  transform:  translateX(-10px);
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 10px 20px 20px
+}
+
+.header-home-icon {
+  color: #F26522;
+  font-size: 24px;
+}
+
+.header-menu-icon {
+  color: #F26522;
+  font-size: 24px;
+}

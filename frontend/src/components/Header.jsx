@@ -1,11 +1,18 @@
-import React from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faHouse, faBars } from '@fortawesome/free-solid-svg-icons'
+import zLogo from '../assets/z-logo.png'
+import './Header.css'
 
-const Header = () => {
+function Header() {
   return (
-    <div>
-      <h1>Header</h1>
-    </div>
-  )
+    <header className="header">
+      <img src={zLogo} alt="Z Energy" className="header-logo" />
+      <div className="header-icons">
+        <FontAwesomeIcon icon={faHouse} className="header-home-icon" />
+        <FontAwesomeIcon icon={faBars} className="header-menu-icon" />
+      </div>
+    </header>
+  )   
 }
 
 export default Header
