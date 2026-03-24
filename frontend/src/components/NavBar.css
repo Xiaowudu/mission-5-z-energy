@@ -1,0 +1,117 @@
+.nav-menu * {
+  font-family: 'fluent calibri', sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.nav-menu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  /* Fix: Changed gap to ensure elements don't push each other to the bottom */
+  gap: 12px; 
+}
+
+.nav-close {
+  align-self: flex-end;
+  font-size: 28px;
+  cursor: pointer;
+  color: #F26522;
+}
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  border: 2px solid #1E196A;
+  border-radius: 25px;
+  padding: 8px 15px; 
+  background: white;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); 
+}
+
+.nav-search input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+  background: transparent;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); 
+}
+
+.nav-search-icon {
+  color: #1E196A;
+  font-size: 16px;
+  margin-left: -30px;
+}
+
+.nav-login {
+  background: #F26522;
+  color: white;
+  border: none;
+  border-radius: 35px;
+  padding: 20px 5px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); 
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 10px;
+}
+
+.nav-links a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 5px;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); 
+}
+
+.nav-links a.active {
+  color: #1E196A;
+  font-weight: 500;
+  border-bottom: 2px solid #1E196A;
+  padding-bottom: 10px;
+}
+
+.nav-footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nav-footer-container a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 500; 
+  font-size: 15px;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
