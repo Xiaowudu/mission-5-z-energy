@@ -1,214 +1,403 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Button from "../../components/ui/Button";
-import Select from "../../components/ui/Select";
-import Checkbox from "../../components/ui/Checkbox";
-import "./BriefFormPage.css";
+import zinaCharacter from "../../assets/zina-character.png";
+import CustomCalendar from "../../components/ui/CustomCalendar";
 
-const BriefFormPage = () => {
+
+export default function BriefFormPage() {
   const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
-    companyName: "",
-    industry: "",
-    projectType: "",
-    goals: "",
-    targetAudience: "",
-    keyMessages: "",
-    tone: "Professional",
-    preferredLength: "Medium",
-    includeImages: false,
-    includeCTA: true,
-    additionalInfo: "",
+    startLocation: "",
+    destination: "",
+    date: "",
+    routePreference: "",
+    includes: [],
+    notes: "",
   });
+  const [loading, setLoading] = useState(false);
+  const [plan, setPlan] = useState(null);
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+  const handleInputChange = (field, value) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const toggleInclude = (item) => {
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value,
+      includes: prev.includes.includes(item)
+        ? prev.includes.filter((i) => i !== item)
+        : [...prev.includes, item],
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Brief submitted:", formData);
-    // TODO: Call your AI API here later (e.g. api/ai/generate)
-    navigate("/ai/chat"); // or wherever your ChatPage is routed
+  const handleSubmit = async () => {
+    if (!formData.startLocation || !formData.destination) {
+      alert("Please enter starting location and destination");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const API_URL =
+        import.meta.env.VITE_API_URL || "http://localhost:5010/api";
+      const response = await fetch(`${API_URL}/ai/brief`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+      setPlan(data.plan);
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Failed to create road plan");
+    } finally {
+      setLoading(false);
+    }
   };
 
+  // Results view
+  if (plan) {
+    return (
+      <div style={{ maxWidth: 800, margin: "40px auto", padding: 20 }}>
+        <div
+          style={{
+            background: "#fff",
+            padding: 30,
+            borderRadius: 12,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+          }}
+        >
+          <h2 style={{ color: "#4B0082", marginBottom: 20 }}>
+            🗺️ Your Road Trip Plan
+          </h2>
+          <div
+            style={{
+              whiteSpace: "pre-wrap",
+              lineHeight: 1.8,
+              marginBottom: 30,
+              fontSize: 15,
+            }}
+          >
+            {plan}
+          </div>
+          <button
+            onClick={() => setPlan(null)}
+            style={{
+              padding: "12px 30px",
+              background: "#FF6600",
+              color: "white",
+              border: "none",
+              borderRadius: 25,
+              cursor: "pointer",
+              fontSize: 16,
+              fontWeight: "bold",
+            }}
+          >
+            Create Another Plan
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Form view
   return (
-    <div className="brief-form-page">
-      <div className="brief-container">
-        {/* Header */}
-        <div className="brief-header">
-          <img src="/src/assets/z-logo.png" alt="Z Energy" className="z-logo" />
-          <h1>AI Marketing Brief Generator</h1>
-          <p>
-            Tell us about your campaign and our AI will create compelling
-            content for you.
+    <div
+      style={{
+        maxWidth: 600,
+        margin: "40px auto",
+        padding: 20,
+        background: "#fff",
+        borderRadius: 12,
+        boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+      }}
+    >
+      {/* Zina Header */}
+      <div
+        style={{
+          background: "linear-gradient(135deg, #F0E6FF 0%, #E6D9FF 100%)",
+          padding: 20,
+          borderRadius: 12,
+          marginBottom: 30,
+          display: "flex",
+          gap: 20,
+          alignItems: "center",
+        }}
+      >
+        {/* Zina Character Image */}
+        <img
+          src={zinaCharacter}
+          alt="Zina"
+          style={{
+            width: "120px",
+            height: "120px",
+            objectFit: "contain",
+            flexShrink: 0,
+          }}
+        />
+
+        {/* Message Bubble */}
+        <div
+          style={{
+            background: "white",
+            padding: "16px 20px",
+            borderRadius: 12,
+            boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
+            position: "relative",
+            flex: 1,
+          }}
+        >
+          {/* Speech bubble arrow */}
+          <div
+            style={{
+              position: "absolute",
+              left: "-10px",
+              top: "20px",
+              width: 0,
+              height: 0,
+              borderTop: "10px solid transparent",
+              borderBottom: "10px solid transparent",
+              borderRight: "10px solid white",
+            }}
+          />
+
+          <p
+            style={{
+              margin: 0,
+              color: "#4B0082",
+              fontSize: 14,
+              lineHeight: 1.6,
+            }}
+          >
+            <strong>I CAN RECOMMEND GREAT PLACES FOR YOU TO EXPLORE...</strong>
+            <br />
+            Fill out this brief and I'll create a personalized road trip plan
+            for you!
           </p>
         </div>
+      </div>
 
-        <form onSubmit={handleSubmit} className="brief-form">
-          {/* Row 1 */}
-          <div className="form-row">
-            <div className="form-group">
-              <label>Company / Brand Name</label>
-              <input
-                type="text"
-                name="companyName"
-                value={formData.companyName}
-                onChange={handleChange}
-                placeholder="e.g. Z Energy"
-                required
-              />
-            </div>
-            <div className="form-group">
-              <label>Industry / Sector</label>
-              <Select
-                name="industry"
-                value={formData.industry}
-                onChange={handleChange}
-                options={[
-                  { value: "", label: "Select industry" },
-                  { value: "Energy", label: "Energy / Fuel" },
-                  { value: "Retail", label: "Retail" },
-                  { value: "Automotive", label: "Automotive" },
-                  { value: "Other", label: "Other" },
-                ]}
-              />
-            </div>
-          </div>
+      {/* Question 1: Starting Location */}
+      <div style={{ marginBottom: 25 }}>
+        <label
+          style={{
+            display: "block",
+            marginBottom: 8,
+            fontWeight: "bold",
+            color: "#333",
+          }}
+        >
+          1. What's your starting location?
+        </label>
+        <input
+          type="text"
+          placeholder="Enter city..."
+          value={formData.startLocation}
+          onChange={(e) => handleInputChange("startLocation", e.target.value)}
+          style={{
+            width: "100%",
+            padding: 12,
+            border: "1px solid #ddd",
+            borderRadius: 8,
+            fontSize: 14,
+            boxSizing: "border-box",
+          }}
+        />
+      </div>
 
-          {/* Row 2 */}
-          <div className="form-row">
-            <div className="form-group">
-              <label>Project Type</label>
-              <Select
-                name="projectType"
-                value={formData.projectType}
-                onChange={handleChange}
-                options={[
-                  { value: "", label: "Select type" },
-                  {
-                    value: "Social Media Campaign",
-                    label: "Social Media Campaign",
-                  },
-                  { value: "Email Newsletter", label: "Email Newsletter" },
-                  { value: "Website Content", label: "Website Content" },
-                  { value: "Blog Post", label: "Blog Post" },
-                  { value: "Advertisement", label: "Advertisement" },
-                ]}
-              />
-            </div>
-            <div className="form-group">
-              <label>Preferred Tone of Voice</label>
-              <Select
-                name="tone"
-                value={formData.tone}
-                onChange={handleChange}
-                options={[
-                  { value: "Professional", label: "Professional" },
-                  { value: "Friendly", label: "Friendly & Approachable" },
-                  { value: "Energetic", label: "Energetic" },
-                  { value: "Authoritative", label: "Authoritative" },
-                ]}
-              />
-            </div>
-          </div>
+      {/* Question 2: Destination */}
+      <div style={{ marginBottom: 25 }}>
+        <label
+          style={{
+            display: "block",
+            marginBottom: 8,
+            fontWeight: "bold",
+            color: "#333",
+          }}
+        >
+          2. What's your destination?
+        </label>
+        <input
+          type="text"
+          placeholder="Enter city..."
+          value={formData.destination}
+          onChange={(e) => handleInputChange("destination", e.target.value)}
+          style={{
+            width: "100%",
+            padding: 12,
+            border: "1px solid #ddd",
+            borderRadius: 8,
+            fontSize: 14,
+            boxSizing: "border-box",
+          }}
+        />
+      </div>
 
-          {/* Goals */}
-          <div className="form-group full">
-            <label>What are the main goals of this campaign?</label>
-            <textarea
-              name="goals"
-              value={formData.goals}
-              onChange={handleChange}
-              placeholder="e.g. Increase fuel card sign-ups, promote new EV charging stations, build brand awareness..."
-              rows="3"
-              required
-            />
-          </div>
+      {/* Question 3: Date */}
+      <div style={{ marginBottom: 25 }}>
+        <label
+          style={{
+            display: "block",
+            marginBottom: 8,
+            fontWeight: "bold",
+            color: "#333",
+          }}
+        >
+          3. Select your trip dates:
+        </label>
+        <CustomCalendar
+          selectedDate={formData.date}
+          onDateChange={(date) => handleInputChange("date", date)}
+        />
+      </div>
 
-          {/* Target Audience */}
-          <div className="form-group full">
-            <label>Target Audience</label>
-            <textarea
-              name="targetAudience"
-              value={formData.targetAudience}
-              onChange={handleChange}
-              placeholder="e.g. Busy Auckland commuters, families with electric vehicles, fleet managers..."
-              rows="2"
-            />
-          </div>
+      {/* Question 4: Route Preference */}
+      <div style={{ marginBottom: 25 }}>
+        <label
+          style={{
+            display: "block",
+            marginBottom: 8,
+            fontWeight: "bold",
+            color: "#333",
+          }}
+        >
+          4. What's your Route preference?
+        </label>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {["Fastest", "Balanced", "Scenic"].map((option) => (
+            <button
+              key={option}
+              type="button"
+              onClick={() => handleInputChange("routePreference", option)}
+              style={{
+                padding: 12,
+                border: `2px solid ${formData.routePreference === option ? "#FF6600" : "#ddd"}`,
+                background:
+                  formData.routePreference === option ? "#FFF5F0" : "white",
+                borderRadius: 25,
+                cursor: "pointer",
+                fontWeight:
+                  formData.routePreference === option ? "bold" : "normal",
+                color: formData.routePreference === option ? "#FF6600" : "#333",
+                fontSize: 14,
+                transition: "all 0.2s",
+              }}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          {/* Key Messages */}
-          <div className="form-group full">
-            <label>Key Messages / Points to Highlight</label>
-            <textarea
-              name="keyMessages"
-              value={formData.keyMessages}
-              onChange={handleChange}
-              placeholder="e.g. Cheaper than competitors, reliable service, supporting sustainable energy..."
-              rows="3"
-            />
-          </div>
+      {/* Question 5: Includes */}
+      <div style={{ marginBottom: 25 }}>
+        <label
+          style={{
+            display: "block",
+            marginBottom: 8,
+            fontWeight: "bold",
+            color: "#333",
+          }}
+        >
+          5. What would you like to include?
+        </label>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {["Fuel", "Food", "Electric time"].map((option) => (
+            <button
+              key={option}
+              type="button"
+              onClick={() => toggleInclude(option)}
+              style={{
+                padding: 12,
+                border: `2px solid ${formData.includes.includes(option) ? "#FF6600" : "#ddd"}`,
+                background: formData.includes.includes(option)
+                  ? "#FFF5F0"
+                  : "white",
+                borderRadius: 25,
+                cursor: "pointer",
+                fontWeight: formData.includes.includes(option)
+                  ? "bold"
+                  : "normal",
+                color: formData.includes.includes(option) ? "#FF6600" : "#333",
+                fontSize: 14,
+                transition: "all 0.2s",
+              }}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          {/* Preferences */}
-          <div className="form-row">
-            <div className="form-group">
-              <label>Preferred Length</label>
-              <Select
-                name="preferredLength"
-                value={formData.preferredLength}
-                onChange={handleChange}
-                options={[
-                  { value: "Short", label: "Short (under 150 words)" },
-                  { value: "Medium", label: "Medium (150-400 words)" },
-                  { value: "Long", label: "Long (detailed)" },
-                ]}
-              />
-            </div>
+      {/* Question 6: Additional Notes */}
+      <div style={{ marginBottom: 30 }}>
+        <label
+          style={{
+            display: "block",
+            marginBottom: 8,
+            fontWeight: "bold",
+            color: "#333",
+          }}
+        >
+          6. Anything else you wish to add?
+        </label>
+        <textarea
+          placeholder="Add notes..."
+          value={formData.notes}
+          onChange={(e) => handleInputChange("notes", e.target.value)}
+          rows={4}
+          style={{
+            width: "100%",
+            padding: 12,
+            border: "1px solid #ddd",
+            borderRadius: 8,
+            fontSize: 14,
+            resize: "vertical",
+            boxSizing: "border-box",
+            fontFamily: "inherit",
+          }}
+        />
+      </div>
 
-            <div className="form-group checkboxes">
-              <Checkbox
-                name="includeImages"
-                checked={formData.includeImages}
-                onChange={handleChange}
-                label="Include image suggestions"
-              />
-              <Checkbox
-                name="includeCTA"
-                checked={formData.includeCTA}
-                onChange={handleChange}
-                label="Include strong call-to-action"
-              />
-            </div>
-          </div>
-
-          {/* Additional Information */}
-          <div className="form-group full">
-            <label>Any additional information or specific requirements?</label>
-            <textarea
-              name="additionalInfo"
-              value={formData.additionalInfo}
-              onChange={handleChange}
-              placeholder="Budget, deadline, specific hashtags, branding guidelines..."
-              rows="3"
-            />
-          </div>
-
-          {/* Submit Button */}
-          <div className="form-actions">
-            <Button type="submit" variant="primary" size="large">
-              Generate AI Response →
-            </Button>
-          </div>
-        </form>
+      {/* Action Buttons */}
+      <div style={{ display: "flex", gap: 15 }}>
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          style={{
+            flex: 1,
+            padding: "12px 0",
+            border: "2px solid #FF6600",
+            background: "white",
+            color: "#FF6600",
+            borderRadius: 25,
+            cursor: "pointer",
+            fontSize: 16,
+            fontWeight: "bold",
+          }}
+        >
+          Go Back
+        </button>
+        <button
+          type="button"
+          onClick={handleSubmit}
+          disabled={loading}
+          style={{
+            flex: 1,
+            padding: "12px 0",
+            border: "none",
+            background: loading ? "#ccc" : "#FF6600",
+            color: "white",
+            borderRadius: 25,
+            cursor: loading ? "not-allowed" : "pointer",
+            fontSize: 16,
+            fontWeight: "bold",
+          }}
+        >
+          {loading ? "Creating..." : "Create Road Plan"}
+        </button>
       </div>
     </div>
   );
-};
-
-export default BriefFormPage;
+}
