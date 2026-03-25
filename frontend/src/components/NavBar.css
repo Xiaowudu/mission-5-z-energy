@@ -1,7 +1,83 @@
-.nav-menu * {
-  font-family: 'fluent calibri', sans-serif;
+
+* {
+  font-family: 'calibri', sans-serif;
+  letter-spacing: 3px;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 12px 20px;
+  z-index: 10;
+  position: relative;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);;
+  gap: 20px;
+}
+
+.nav-desktop-left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 0;
+}
+
+.nav-desktop-left a {
+  color: #000;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-desktop-left a.active {
+  color: #1E196A;
+  font-weight: 700;
+  border-bottom: 2px solid #1E196A;
+  padding-bottom: 8px;
+  position: relative;
+}
+
+.nav-desktop-left > a:first-child {
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+
+.nav-desktop-left a svg {
+  color: #F26522;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+.nav-desktop-home {
+  color: #F26522;
+  font-size: 30px;
+}
+
+.nav-desktop-search {
+  display: flex;
+  align-items: center;
+  border: 2px solid #1E196A;
+  border-radius: 25px;
+  padding: 8px 15px;
+  background: white;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  gap: 8px;
+  font: #1e196a;
+}
+
+.nav-desktop-search input {
+  font: #1E196a;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
   letter-spacing: 1.2px;
 }
+
 
 .nav-overlay {
   position: fixed;
@@ -20,11 +96,10 @@
   width: 280px;
   height: 100%;
   background: white;
-  padding: 20px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
-  /* Fix: Changed gap to ensure elements don't push each other to the bottom */
-  gap: 12px; 
+  gap: 15px;
 }
 
 .nav-close {
@@ -38,10 +113,13 @@
   display: flex;
   align-items: center;
   border: 2px solid #1E196A;
-  border-radius: 25px;
-  padding: 8px 15px; 
+  border-radius: 17px;
+  padding: 10px 15px;
   background: white;
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); 
+  font: #1E196A;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  margin-bottom: 0;
+  margin-top: 15px;
 }
 
 .nav-search input {
@@ -50,7 +128,8 @@
   flex: 1;
   font-size: 15px;
   background: transparent;
-  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); 
+  letter-spacing: 1.2px;
+  font: #1e196a;
 }
 
 .nav-search-icon {
@@ -64,23 +143,33 @@
   color: white;
   border: none;
   border-radius: 35px;
-  padding: 20px 5px;
+  padding: 12px 5px;
   cursor: pointer;
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: 500;
+  font-size: 15px;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); 
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.nav-divider {
+  border: none;
+  border-top: 2px solid #F26522;
+  margin: 4px 0;
 }
 
 .nav-links {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
   padding-top: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 50px;
 }
 
 .nav-links a {
@@ -91,17 +180,23 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 5px;
-  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); 
+  padding-bottom: 10px;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
 .nav-links a.active {
   color: #1E196A;
-  font-weight: 500;
-  border-bottom: 2px solid #1E196A;
+  font-weight: 700;
+  border-bottom: 3px solid #1E196A;
   padding-bottom: 10px;
+  text-shadow: none;
 }
 
+.nav-arrow {
+  color: #F26522;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+}
+ 
 .nav-footer-container {
   display: flex;
   flex-direction: column;
@@ -111,7 +206,20 @@
 .nav-footer-container a {
   color: #000;
   text-decoration: none;
-  font-weight: 500; 
+  font-weight: 500;
   font-size: 15px;
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+
+@media (max-width: 768px) {
+  .nav-desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .nav-overlay {
+    display: none;
+  }
 }
