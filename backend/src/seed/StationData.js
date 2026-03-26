@@ -18,7 +18,7 @@ const stations = [
       "24/7 Pay at Pump",
       "Pay by Plate",
     ],
-    fuelPrices: { z91: 2.45, zx95: 2.65, diesel: null },
+    fuelPrices: { z91: 2.55, zx95: 2.95, diesel: null },
   },
   {
     _id: 2,
@@ -51,7 +51,7 @@ const stations = [
       "Truck Stop",
       "Super Long Hoses",
     ],
-    fuelPrices: { z91: 2.45, zx95: null, diesel: 2.2 },
+    fuelPrices: { z91: 2.65, zx95: null, diesel: 2.2 },
   },
   {
     _id: 4,
@@ -70,7 +70,7 @@ const stations = [
       "24/7 Pay at Pump",
       "Air Pump",
     ],
-    fuelPrices: { z91: 2.45, zx95: 2.65, diesel: 2.2 },
+    fuelPrices: { z91: 2.35, zx95: 2.95, diesel: 2.2 },
   },
   {
     _id: 5,
@@ -88,7 +88,7 @@ const stations = [
       "24/7 Pay at Pump",
       "LPG SWAP'n'GO",
     ],
-    fuelPrices: { z91: 2.45, zx95: 2.65, diesel: 2.2 },
+    fuelPrices: { z91: 2.45, zx95: 2.75, diesel: 2.2 },
   },
   {
     _id: 6,
@@ -148,7 +148,7 @@ const stations = [
       "Pay by Plate",
       "Air Pump",
     ],
-    fuelPrices: { z91: 2.45, zx95: 2.65, diesel: null },
+    fuelPrices: { z91: 2.55, zx95: 2.85, diesel: null },
   },
 ];
 
