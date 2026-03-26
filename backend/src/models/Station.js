@@ -24,7 +24,7 @@ const stationSchema = new mongoose.Schema(
       diesel: { type: Number, default: null },
     },
   },
-  { versionKey: false },
+  { versionKey: false, timestamps: true },
 );
 
 // Enables geospatial queries
