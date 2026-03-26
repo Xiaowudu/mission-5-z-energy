@@ -30,31 +30,34 @@ export default function BriefFormPage() {
     }));
   };
 
-  const handleSubmit = async () => {
-    if (!formData.startLocation || !formData.destination) {
-      alert("Please enter starting location and destination");
-      return;
-    }
+const handleSubmit = async () => {
+  if (!formData.startLocation || !formData.destination) {
+    alert("Please enter starting location and destination");
+    return;
+  }
 
-    setLoading(true);
-    try {
-      const API_URL =
-        import.meta.env.VITE_API_URL || "http://localhost:5010/api";
-      const response = await fetch(`${API_URL}/ai/brief`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+  setLoading(true);
+  try {
+    const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5010/api";
+    const response = await fetch(`${API_URL}/ai/brief`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        destination: formData.destination,
+        dates: formData.date,
+        preferences: `Starting from ${formData.startLocation}, route preference: ${formData.routePreference}, includes: ${formData.includes.join(", ")}, notes: ${formData.notes}`,
+      }),
+    });
 
-      const data = await response.json();
-      setPlan(data.plan);
-    } catch (error) {
-      console.error("Error:", error);
-      alert("Failed to create road plan");
-    } finally {
-      setLoading(false);
-    }
-  };
+    const data = await response.json();
+    setPlan(data.response); // Changed from data.plan to data.response
+  } catch (error) {
+    console.error("Error:", error);
+    alert("Failed to create road plan");
+  } finally {
+    setLoading(false);
+  }
+};
 
   // Results view
   if (plan) {

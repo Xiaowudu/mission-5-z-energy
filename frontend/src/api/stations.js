@@ -1,16 +1,22 @@
-// src/api/stations.js
-import { createStation } from "../../../../z-energy-app/frontend/src/types/station";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-const API_URL = "http://localhost:5010/api/stations";
+// Fetches suburbs that have a Z station from the database.
+// Used to populate location input dropdown.
+export async function fetchSuburbs() {
+  const res = await fetch(`${API_URL}/api/stations/suburbs`);
+  if (!res.ok) throw new Error("Unable to fetch suburbs");
+  return res.json();
+}
 
-export async function fetchStations(filters = {}) {
-  const params = new URLSearchParams(filters).toString();
+// Searches for stations matching a suburb and selected services.
+// Results include coordinates which the map page uses for pins.
+export async function searchStations(suburb, services) {
+  const params = new URLSearchParams();
 
-  const res = await fetch(`${API_URL}?${params}`);
-  if (!res.ok) throw new Error("Failed to fetch stations");
+  if (suburb) params.append("suburb", suburb);
+  if (services.length) params.append("services", services.join(","));
 
-  const json = await res.json();
-
-  // Convert backend data → frontend station objects
-  return json.data.map((s) => createStation(s));
+  const res = await fetch(`${API_URL}/api/stations?${params.toString()}`);
+  if (!res.ok) throw new Error("Unable to fetch Z energy stations");
+  return res.json();
 }
