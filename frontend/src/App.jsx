@@ -1,18 +1,23 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import StationFinderPage from "./pages/StationFinderPage";
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Homepage from './pages/Homepage'
+import StationFinderPage from './pages/StationFinderPage'
 
 function App() {
   return (
     <BrowserRouter>
+      <Header />
       <Routes>
-        {/* Hunters' station finder page */}
+        <Route path="/" element={<Homepage />} />
+        {/* Hunter's station finder page */}
         <Route path="/search" element={<StationFinderPage />} />
-
-        {/* Placeholder for your guys pages */}
-        <Route path="/map" element={<div>Map page coming soon</div>} />
+        <Route path="/map" element={<div>Map</div>} />
+        <Route path="/ai" element={<div>Zina</div>} />
       </Routes>
+      <Footer />
     </BrowserRouter>
-  );
+  )
 }
 
-export default App;
+export default App

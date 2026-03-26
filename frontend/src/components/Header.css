@@ -1,0 +1,79 @@
+* {
+  font-family: 'calibri', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header {
+  background-color: #1E196A;
+  height: 138px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 20px 0 20px;
+}
+
+.header-logo {
+  height: 120px;
+  width: auto;
+  transform: translateX(-10px) translateX(-10px);
+}
+
+.header-utility {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-weight: 500;
+  padding-bottom: 20px;
+  margin-bottom: 15px;
+  gap: 50px;
+}
+
+.header-utility a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.header-login {
+  background: #F26522;
+  color: white;
+  border: none;
+  border-radius: 35px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-icons {
+  display: none;
+}
+
+.header-home-icon {
+  color: #F26522;
+  font-size: 20px;
+}
+
+.header-menu-icon {
+  color: #F26522;
+  font-size: 24px;
+}
+
+@media (max-width: 768px) {
+  .header-utility {
+    display: none;
+  }
+
+  .header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 10px 20px 20px;
+  }
+}
