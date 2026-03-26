@@ -1,5 +1,6 @@
 import { useState } from "react";
 import zinaCharacter from "../../assets/zina-character.png";
+import { useVoice } from "../../hooks/useVoice";
 
 export default function ChatPage() {
   const [messages, setMessages] = useState([
@@ -11,6 +12,17 @@ export default function ChatPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [activeFilter, setActiveFilter] = useState(null);
+
+  // ✅ FIXED: Correct destructuring from useVoice
+  const {
+    speak,
+    stopSpeaking,
+    speaking,
+    startListening,
+    stopListening,
+    listening,
+    isSupported,
+  } = useVoice();
 
   const filters = [
     "Find a Z station",
@@ -48,6 +60,17 @@ export default function ChatPage() {
       ]);
     } finally {
       setLoading(false);
+    }
+  };
+
+  // ✅ NEW: Handle voice input
+  const handleVoiceInput = () => {
+    if (listening) {
+      stopListening();
+    } else {
+      startListening((transcript) => {
+        setInput(transcript);
+      });
     }
   };
 
@@ -102,46 +125,73 @@ export default function ChatPage() {
               >
                 {/* Avatar */}
                 {msg.sender === "bot" && (
-                  <div
+                  <img
+                    src={zinaCharacter}
+                    alt="Zina"
                     style={{
                       width: "48px",
                       height: "48px",
                       borderRadius: "50%",
-                      background: "#FF6600",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "24px",
+                      objectFit: "cover",
                       flexShrink: 0,
                     }}
-                  >
-                    <img
-                      src={zinaCharacter}
-                      alt="Zina"
-                      style={{
-                        width: "48px",
-                        height: "48px",
-                        borderRadius: "50%",
-                        objectFit: "cover",
-                        flexShrink: 0,
-                      }}
-                    />
-                  </div>
+                  />
                 )}
 
-                {/* Message Bubble */}
+                {/* Message Bubble with Voice Button */}
                 <div
                   style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
                     maxWidth: "70%",
-                    padding: "12px 16px",
-                    borderRadius: "12px",
-                    background: msg.sender === "user" ? "#4B0082" : "#F5F5F5",
-                    color: msg.sender === "user" ? "#fff" : "#333",
-                    lineHeight: 1.5,
                   }}
                 >
-                  <strong>{msg.sender === "user" ? "You" : "Zina"}:</strong>{" "}
-                  {msg.text}
+                  <div
+                    style={{
+                      padding: "12px 16px",
+                      borderRadius: "12px",
+                      background: msg.sender === "user" ? "#4B0082" : "#F5F5F5",
+                      color: msg.sender === "user" ? "#fff" : "#333",
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    <strong>{msg.sender === "user" ? "You" : "Zina"}:</strong>{" "}
+                    {msg.text}
+                  </div>
+
+                  {/* Voice Button - Only for Zina's messages */}
+                  {msg.sender === "bot" && (
+                    <button
+                      onClick={() =>
+                        speaking ? stopSpeaking() : speak(msg.text)
+                      }
+                      style={{
+                        alignSelf: "flex-start",
+                        background: speaking ? "#FF6600" : "#F5F5F5",
+                        border: "1px solid #ddd",
+                        borderRadius: "20px",
+                        padding: "6px 12px",
+                        cursor: "pointer",
+                        fontSize: "12px",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        color: speaking ? "white" : "#333",
+                        transition: "all 0.2s",
+                      }}
+                      onMouseEnter={(e) => {
+                        if (!speaking)
+                          e.currentTarget.style.background = "#e0e0e0";
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!speaking)
+                          e.currentTarget.style.background = "#F5F5F5";
+                      }}
+                    >
+                      {speaking ? "⏹️ Stop" : "🔊 Listen"}
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -154,20 +204,16 @@ export default function ChatPage() {
                   alignItems: "flex-start",
                 }}
               >
-                <div
+                <img
+                  src={zinaCharacter}
+                  alt="Zina"
                   style={{
                     width: "48px",
                     height: "48px",
                     borderRadius: "50%",
-                    background: "#FF6600",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "24px",
+                    objectFit: "cover",
                   }}
-                >
-                  🤖
-                </div>
+                />
                 <div
                   style={{
                     padding: "12px 16px",
@@ -182,7 +228,7 @@ export default function ChatPage() {
             )}
           </div>
 
-          {/* Input Bar */}
+          {/* ✅ FIXED: Input Bar with Microphone Button */}
           <div
             style={{
               background: "#FF6600",
@@ -192,13 +238,40 @@ export default function ChatPage() {
               alignItems: "center",
             }}
           >
+            {/* Microphone Button */}
+            {isSupported && (
+              <button
+                onClick={handleVoiceInput}
+                disabled={loading}
+                style={{
+                  background: listening ? "#4B0082" : "white",
+                  color: listening ? "white" : "#FF6600",
+                  border: listening ? "2px solid white" : "none",
+                  borderRadius: "50%",
+                  width: "44px",
+                  height: "44px",
+                  cursor: loading ? "not-allowed" : "pointer",
+                  fontSize: "20px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  animation: listening ? "pulse 1.5s infinite" : "none",
+                }}
+                title="Click to speak"
+              >
+                🎤
+              </button>
+            )}
+
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && handleSend()}
-              placeholder="Ask anything..."
-              disabled={loading}
+              placeholder={
+                listening ? "Listening..." : "Ask anything or use microphone..."
+              }
+              disabled={loading || listening}
               style={{
                 flex: 1,
                 padding: "12px 16px",
@@ -206,6 +279,7 @@ export default function ChatPage() {
                 borderRadius: "25px",
                 fontSize: "14px",
                 outline: "none",
+                background: listening ? "#f0f0f0" : "white",
               }}
             />
             <button
@@ -261,10 +335,11 @@ export default function ChatPage() {
         </div>
       </div>
 
-      {/* Responsive Styles */}
+      {/* Pulse animation for listening state */}
       <style>{`
-        @media (max-width: 768px) {
-          /* Mobile adjustments */
+        @keyframes pulse {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.1); }
         }
       `}</style>
     </div>
