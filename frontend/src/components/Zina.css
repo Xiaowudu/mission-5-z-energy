@@ -1,0 +1,35 @@
+.ask-zina {
+  width: 200px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.ask-zina:hover {
+  transform: scale(1.05);
+}
+
+.ask-zina-fixed {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 200px;
+  height: auto;
+  cursor: pointer;
+  z-index: 999;
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+
+.ask-zina-fixed:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .ask-zina-fixed {
+  width: 150px;
+  left: 0px;
+  bottom: 0px;
+}
+}

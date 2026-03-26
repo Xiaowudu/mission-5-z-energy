@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Homepage from './pages/Homepage'
+import Zina from './components/Zina'
 import StationFinderPage from './pages/StationFinderPage'
 
 function App() {
@@ -15,7 +16,8 @@ function App() {
         <Route path="/map" element={<div>Map</div>} />
         <Route path="/ai" element={<div>Zina</div>} />
       </Routes>
-      <Footer />
+      <Zina/>
+      <Footer/>
     </BrowserRouter>
   )
 }
