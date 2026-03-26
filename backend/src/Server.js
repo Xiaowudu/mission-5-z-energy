@@ -1,11 +1,28 @@
-require('dotenv').config()
-const app = require('./App')
-const connectDB = require('./config/db')
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+require("dotenv").config();
 
-const PORT = process.env.PORT
+const stationRoutes = require("./routes/Stations");
 
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`)
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(cors());
+app.use(express.json());
+
+// Hunter's station finder API
+app.use("/api/stations", stationRoutes);
+
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => {
+    console.log("Connected to MongoDB");
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
   })
-})
+  .catch((err) => {
+    console.error("MongoDB connection error:", err.message);
+    process.exit(1); // stop the server entirely if DB fails to connect
+  });
