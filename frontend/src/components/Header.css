@@ -12,6 +12,7 @@
   align-items: flex-end;
   justify-content: space-between;
   padding: 0 20px 0 20px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.5);
 }
 
 .header-logo {
@@ -53,6 +54,12 @@
 
 .header-icons {
   display: none;
+}
+.user-icon {
+  color: white;
+  width: 30px;
+  height: 30px;
+  margin-bottom: -6px;
 }
 
 .header-home-icon {

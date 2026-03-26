@@ -1,16 +1,17 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faXmark, faMagnifyingGlass, faArrowRight, faUser, faHouse } from '@fortawesome/free-solid-svg-icons'
+import { faXmark, faMagnifyingGlass, faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { NavLink } from 'react-router-dom'
+import home from '../assets/home-icon.png'
+import profileIcon from '../assets/profile-icon.png'
 import './NavBar.css'
 
 function NavBar({ isOpen, onClose }) {
   return (
     <>
-      {/* Desktop */}
       <nav className="nav-desktop">
         <div className="nav-desktop-left">
           <NavLink to="/">
-            <FontAwesomeIcon icon={faHouse} className="nav-desktop-home" />
+            <img src={home} alt="Home" className="nav-desktop-home" />
           </NavLink>
           <NavLink to="/stations">
             {({ isActive }) => (
@@ -39,7 +40,6 @@ function NavBar({ isOpen, onClose }) {
         </div>
       </nav>
 
-      {/* Mobile */}
       {isOpen && (
         <div className="nav-overlay" onClick={onClose}>
           <div className="nav-menu" onClick={e => e.stopPropagation()}>
@@ -49,7 +49,7 @@ function NavBar({ isOpen, onClose }) {
               <FontAwesomeIcon icon={faMagnifyingGlass} className="nav-search-icon" />
             </div>
             <button className="nav-login">
-              <FontAwesomeIcon icon={faUser} /> Login/Register
+              <img src={profileIcon} alt="Profile" className="nav-profile-icon" /> Login/Register
             </button>
             <nav className="nav-links">
               <NavLink to="/stations" onClick={onClose}>
@@ -71,7 +71,7 @@ function NavBar({ isOpen, onClose }) {
                 {({ isActive }) => (
                   <>Z App {!isActive && <FontAwesomeIcon icon={faArrowRight} className="nav-arrow" />}</>
                 )}
-              </NavLink>    
+              </NavLink>
             </nav>
             <hr className="nav-divider" />
             <nav className="nav-footer-container">
