@@ -6,7 +6,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Hunters' station finder page */}
-        <Route path="/" element={<StationFinderPage />} />
+        <Route path="/search" element={<StationFinderPage />} />
 
         {/* Placeholder for your guys pages */}
         <Route path="/map" element={<div>Map page coming soon</div>} />
