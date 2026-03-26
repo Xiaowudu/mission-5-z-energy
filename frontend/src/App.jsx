@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Homepage from './pages/Homepage'
+import StationFinderPage from './pages/StationFinderPage'
 
 function App() {
   return (
@@ -9,11 +10,12 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Homepage />} />
-        <Route path="/search" element={<div>Find your Z</div>} />
+        {/* Hunter's station finder page */}
+        <Route path="/search" element={<StationFinderPage />} />
         <Route path="/map" element={<div>Map</div>} />
         <Route path="/ai" element={<div>Zina</div>} />
       </Routes>
-      <Footer/>
+      <Footer />
     </BrowserRouter>
   )
 }
