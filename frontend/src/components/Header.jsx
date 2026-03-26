@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHouse, faBars, faUser } from '@fortawesome/free-solid-svg-icons'
+import { faUser } from '@fortawesome/free-solid-svg-icons'
 import { NavLink } from 'react-router-dom'
 import zLogo from '../assets/z-logo.png'
+import homeIcon from '../assets/home-icon.png'
+import hamburgerIcon from '../assets/hamburger-icon.png'
+import userIcon from '../assets/profile-icon.png'
 import NavBar from './NavBar'
 import './Header.css'
 
@@ -21,16 +24,17 @@ function Header() {
           <a href="#">Contact Us</a>
           <a href="#">About Z</a>
           <button className="header-login">
-            <FontAwesomeIcon icon={faUser} /> Login/Register
+            <img src={userIcon} className='user-icon'/> Login/Register
           </button>
         </div>
 
         <div className="header-icons">
           <NavLink to="/">
-            <FontAwesomeIcon icon={faHouse} className="header-home-icon" />
+            <img src={homeIcon} alt="Home" className="header-home-icon" />
           </NavLink>
-          <FontAwesomeIcon
-            icon={faBars}
+          <img
+            src={hamburgerIcon}
+            alt="Menu"
             className="header-menu-icon"
             onClick={() => setMenuOpen(true)}
           />
