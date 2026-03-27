@@ -18,13 +18,13 @@ function App() {
         {/* Hunter's station finder page */}
         <Route path="/search" element={<StationFinderPage />} />
         <Route path="/map" element={<div>Map</div>} />
-        <Route path="/ai" element={<div>Zina</div>} />
+        <Route path="/ai" element={<ChatPage />} />
 
         {/* New AI Routes */}
         <Route path="/ai/chat" element={<ChatPage />} />
         <Route path="/ai/brief" element={<BriefFormPage />} />
       </Routes>
-      <Zina/>
+      <Zina />
       <Footer />
     </BrowserRouter>
   );

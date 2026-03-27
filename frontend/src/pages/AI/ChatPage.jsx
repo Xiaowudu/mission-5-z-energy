@@ -1,19 +1,20 @@
 import { useState } from "react";
 import zinaCharacter from "../../assets/zina-character.png";
+import micIcon from "../../assets/Mic icon.png";
+import sendIcon from "../../assets/Sent.png";
 import { useVoice } from "../../hooks/useVoice";
 
 export default function ChatPage() {
   const [messages, setMessages] = useState([
     {
       sender: "bot",
-      text: "Hi! I'm Zina, your AI road trip assistant! I'm here to help you PLAN your journey and guide you through Z Energy services. You can ask me ANY fuel-related questions along the way, or if you'd like, I can create a personalized journey plan for you! Just guide me through a few quick questions to get started.",
+      text: `Hi, I'm Zina, your AI road trip assistant.\n\nI'm here to help you plan your journey and make it easy, smooth, and fun. You can ask me any road trip-related questions along the way, or if you'd like, I can create a personalised journey plan for you.\n\nJust send me a message saying "Create plan", and I'll guide you through a few quick questions to get started.`,
     },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [activeFilter, setActiveFilter] = useState(null);
 
-  // ✅ FIXED: Correct destructuring from useVoice
   const {
     speak,
     stopSpeaking,
@@ -63,7 +64,6 @@ export default function ChatPage() {
     }
   };
 
-  // ✅ NEW: Handle voice input
   const handleVoiceInput = () => {
     if (listening) {
       stopListening();
@@ -77,9 +77,10 @@ export default function ChatPage() {
   return (
     <div
       style={{
-        minHeight: "calc(100vh - 200px)",
+        minHeight: "unset",
         display: "flex",
         flexDirection: "column",
+        background: "#FFFFFF",
       }}
     >
       {/* Main Content */}
@@ -123,7 +124,6 @@ export default function ChatPage() {
                   flexDirection: msg.sender === "user" ? "row-reverse" : "row",
                 }}
               >
-                {/* Avatar */}
                 {msg.sender === "bot" && (
                   <img
                     src={zinaCharacter}
@@ -138,7 +138,6 @@ export default function ChatPage() {
                   />
                 )}
 
-                {/* Message Bubble with Voice Button */}
                 <div
                   style={{
                     display: "flex",
@@ -148,19 +147,23 @@ export default function ChatPage() {
                   }}
                 >
                   <div
+                    className={msg.sender === "bot" ? "bot-bubble" : ""}
                     style={{
                       padding: "12px 16px",
                       borderRadius: "12px",
+                      position: "relative",
                       background: msg.sender === "user" ? "#4B0082" : "#F5F5F5",
+                      border:
+                        msg.sender === "bot" ? "1px solid #1E196A" : "none",
                       color: msg.sender === "user" ? "#fff" : "#333",
                       lineHeight: 1.5,
+                      whiteSpace: "pre-line",
                     }}
                   >
                     <strong>{msg.sender === "user" ? "You" : "Zina"}:</strong>{" "}
                     {msg.text}
                   </div>
 
-                  {/* Voice Button - Only for Zina's messages */}
                   {msg.sender === "bot" && (
                     <button
                       onClick={() =>
@@ -215,10 +218,13 @@ export default function ChatPage() {
                   }}
                 />
                 <div
+                  className="bot-bubble"
                   style={{
                     padding: "12px 16px",
                     borderRadius: "12px",
+                    position: "relative",
                     background: "#F5F5F5",
+                    border: "1px solid #1E196A",
                     color: "#666",
                   }}
                 >
@@ -228,30 +234,25 @@ export default function ChatPage() {
             )}
           </div>
 
-          {/* ✅ FIXED: Input Bar with Microphone Button */}
+          {/* Input Bar */}
           <div
             style={{
-              background: "#FF6600",
+              background:
+                "linear-gradient(to right, #F26522, #F68C1E, #FFD503)",
               padding: "16px 20px",
               display: "flex",
               gap: "12px",
               alignItems: "center",
             }}
           >
-            {/* Microphone Button */}
             {isSupported && (
               <button
                 onClick={handleVoiceInput}
                 disabled={loading}
                 style={{
-                  background: listening ? "#4B0082" : "white",
-                  color: listening ? "white" : "#FF6600",
-                  border: listening ? "2px solid white" : "none",
-                  borderRadius: "50%",
-                  width: "44px",
-                  height: "44px",
+                  background: listening ? "#4B0082" : "transparent",
+                  border: "none",
                   cursor: loading ? "not-allowed" : "pointer",
-                  fontSize: "20px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -259,47 +260,43 @@ export default function ChatPage() {
                 }}
                 title="Click to speak"
               >
-                🎤
+                <img src={micIcon} alt="microphone" width="28" height="28" />
               </button>
             )}
 
             <input
               type="text"
+              className="chat-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && handleSend()}
-              placeholder={
-                listening ? "Listening..." : "Ask anything or use microphone..."
-              }
+              placeholder={listening ? "Listening..." : "Ask anything"}
               disabled={loading || listening}
               style={{
                 flex: 1,
                 padding: "12px 16px",
-                border: "none",
+                border: "2px solid #1E196A",
                 borderRadius: "25px",
                 fontSize: "14px",
                 outline: "none",
+                color: "#333",
                 background: listening ? "#f0f0f0" : "white",
               }}
             />
+
             <button
               onClick={handleSend}
               disabled={loading}
               style={{
-                background: "#4B0082",
-                color: "white",
+                background: "transparent",
                 border: "none",
-                borderRadius: "50%",
-                width: "44px",
-                height: "44px",
                 cursor: loading ? "not-allowed" : "pointer",
-                fontSize: "20px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              📤
+              <img src={sendIcon} alt="send" width="28" height="28" />
             </button>
           </div>
         </div>
@@ -335,11 +332,31 @@ export default function ChatPage() {
         </div>
       </div>
 
-      {/* Pulse animation for listening state */}
       <style>{`
         @keyframes pulse {
           0%, 100% { transform: scale(1); }
           50% { transform: scale(1.1); }
+        }
+        .chat-input::placeholder {
+          color: #A29C9C;
+        }
+        .bot-bubble::before {
+          content: "";
+          position: absolute;
+          left: -10px;
+          top: 12px;
+          border-width: 8px 10px 8px 0;
+          border-style: solid;
+          border-color: transparent #1E196A transparent transparent;
+        }
+        .bot-bubble::after {
+          content: "";
+          position: absolute;
+          left: -8px;
+          top: 13px;
+          border-width: 7px 9px 7px 0;
+          border-style: solid;
+          border-color: transparent #F5F5F5 transparent transparent;
         }
       `}</style>
     </div>
