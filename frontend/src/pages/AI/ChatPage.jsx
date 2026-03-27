@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import zinaCharacter from "../../assets/zina-character.png";
 import micIcon from "../../assets/Mic icon.png";
 import sendIcon from "../../assets/Sent.png";
@@ -14,6 +15,7 @@ export default function ChatPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [activeFilter, setActiveFilter] = useState(null);
+  const navigate = useNavigate();
 
   const {
     speak,
@@ -35,6 +37,11 @@ export default function ChatPage() {
 
   const handleSend = async () => {
     if (!input.trim()) return;
+
+    if (input.toLowerCase().includes("create plan")) {
+      navigate("/ai/brief");
+      return;
+    }
 
     const userMessage = { sender: "user", text: input };
     setMessages((prev) => [...prev, userMessage]);
