@@ -205,7 +205,7 @@ export default function ChatPage() {
                           e.currentTarget.style.background = "#E4E3ED";
                       }}
                     >
-                      {speaking ? "â¹ï¸ Stop" : "ðŸ”Š Listen"}
+                      {speaking ? "Stop" : "Listen"}
                     </button>
                   )}
                 </div>
