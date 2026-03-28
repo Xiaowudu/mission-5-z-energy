@@ -18,7 +18,7 @@ const stationsPos = [
 
 function MapPage() {
   const [selectedFuels, setSelectedFuels]= useState(['Z91']);
-  const [stations, setStations] = useState(['green','yellow','red']);
+  // const [stations, setStations] = useState(['green','yellow','red']);
 
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [selectedStation, setSelectedStation] = useState(null);
