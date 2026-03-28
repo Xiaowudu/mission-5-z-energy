@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+﻿import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import zinaCharacter from "../../assets/zina-character.png";
 import micIcon from "../../assets/Mic icon.png";
@@ -110,7 +110,7 @@ export default function ChatPage() {
         <div
           style={{
             background: "#fff",
-            borderRadius: "12px",
+            borderRadius: "7px",
             boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
             overflow: "hidden",
             marginBottom: "20px",
@@ -144,8 +144,8 @@ export default function ChatPage() {
                     style={{
                       width: "48px",
                       height: "48px",
-                      borderRadius: "50%",
-                      objectFit: "cover",
+                      borderRadius: "0",
+                      objectFit: "contain",
                       flexShrink: 0,
                     }}
                   />
@@ -163,9 +163,9 @@ export default function ChatPage() {
                     className={msg.sender === "bot" ? "bot-bubble" : ""}
                     style={{
                       padding: "12px 16px",
-                      borderRadius: "12px",
+                      borderRadius: "7px",
                       position: "relative",
-                      background: msg.sender === "user" ? "#4B0082" : "#F5F5F5",
+                      background: msg.sender === "user" ? "#4B0082" : "#E4E3ED",
                       border:
                         msg.sender === "bot" ? "1px solid #1E196A" : "none",
                       color: msg.sender === "user" ? "#fff" : "#333",
@@ -184,7 +184,7 @@ export default function ChatPage() {
                       }
                       style={{
                         alignSelf: "flex-start",
-                        background: speaking ? "#FF6600" : "#F5F5F5",
+                        background: speaking ? "#FF6600" : "#E4E3ED",
                         border: "1px solid #ddd",
                         borderRadius: "20px",
                         padding: "6px 12px",
@@ -202,10 +202,10 @@ export default function ChatPage() {
                       }}
                       onMouseLeave={(e) => {
                         if (!speaking)
-                          e.currentTarget.style.background = "#F5F5F5";
+                          e.currentTarget.style.background = "#E4E3ED";
                       }}
                     >
-                      {speaking ? "⏹️ Stop" : "🔊 Listen"}
+                      {speaking ? "â¹ï¸ Stop" : "ðŸ”Š Listen"}
                     </button>
                   )}
                 </div>
@@ -226,17 +226,17 @@ export default function ChatPage() {
                   style={{
                     width: "48px",
                     height: "48px",
-                    borderRadius: "50%",
-                    objectFit: "cover",
+                    borderRadius: "0",
+                    objectFit: "contain",
                   }}
                 />
                 <div
                   className="bot-bubble"
                   style={{
                     padding: "12px 16px",
-                    borderRadius: "12px",
+                    borderRadius: "7px",
                     position: "relative",
-                    background: "#F5F5F5",
+                    background: "#E4E3ED",
                     border: "1px solid #1E196A",
                     color: "#666",
                   }}
@@ -372,7 +372,7 @@ export default function ChatPage() {
           top: 13px;
           border-width: 7px 9px 7px 0;
           border-style: solid;
-          border-color: transparent #F5F5F5 transparent transparent;
+          border-color: transparent #E4E3ED transparent transparent;
         }
       `}</style>
     </div>
