@@ -49,8 +49,13 @@ const handleSubmit = async () => {
       }),
     });
 
-    const data = await response.json();
-    setPlan(data.response); // Changed from data.plan to data.response
+    await response.json();
+    navigate("/map", {
+  state: {
+    startLocation: formData.startLocation,
+    destination: formData.destination,
+  },
+});
   } catch (error) {
     console.error("Error:", error);
     alert("Failed to create road plan");
