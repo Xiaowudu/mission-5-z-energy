@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import NewMap from "../components/MapPage/NewMap";
 import SelectedServices from "../components/MapPage/SelectedServices";
 import FilterBar from "../components/MapPage/FilterBar";
@@ -18,7 +18,7 @@ const stationsPos = [
 
 function MapPage() {
   const [selectedFuels, setSelectedFuels]= useState(['Z91']);
-  // const [stations, setStations] = useState(['green','yellow','red']);
+  const [stations, setStations] = useState([]);
 
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [selectedStation, setSelectedStation] = useState(null);
