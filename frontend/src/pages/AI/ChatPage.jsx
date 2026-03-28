@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import zinaCharacter from "../../assets/zina-character.png";
 import micIcon from "../../assets/Mic icon.png";
@@ -17,6 +17,8 @@ export default function ChatPage() {
   const [activeFilter, setActiveFilter] = useState(null);
   const navigate = useNavigate();
 
+  const messagesEndRef = useRef(null);
+
   const {
     speak,
     stopSpeaking,
@@ -34,6 +36,10 @@ export default function ChatPage() {
     "For Business",
     "About Z",
   ];
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, loading]);
 
   const handleSend = async () => {
     if (!input.trim()) return;
@@ -239,6 +245,9 @@ export default function ChatPage() {
                 </div>
               </div>
             )}
+
+            {/* Auto-scroll anchor */}
+            <div ref={messagesEndRef} />
           </div>
 
           {/* Input Bar */}
