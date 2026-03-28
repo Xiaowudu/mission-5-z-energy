@@ -9,12 +9,20 @@ export default function ChatPage() {
   const [messages, setMessages] = useState([
     {
       sender: "bot",
-      text: `Hi, I'm Zina, your AI road trip assistant.\n\nI'm here to help you plan your journey and make it easy, smooth, and fun. You can ask me any road trip-related questions along the way, or if you'd like, I can create a personalised journey plan for you.\n\nJust send me a message saying "Create plan", and I'll guide you through a few quick questions to get started.`,
+      text: `Hi, I'm Zina, your Z Energy road trip assistant! Ask me anything about stations, fuel prices, or type "Create plan" to start planning your trip.`,
     },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [activeFilter, setActiveFilter] = useState(null);
+
+  const stripMarkdown = (text) => text
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/#{1,6} /g, "")
+    .replace(/^[\*\-] /gm, "")
+    .replace(/^\d+\. /gm, "")
+    .trim();
   const navigate = useNavigate();
 
   const messagesEndRef = useRef(null);
@@ -64,7 +72,7 @@ export default function ChatPage() {
       });
 
       const data = await response.json();
-      const botMessage = { sender: "bot", text: data.response };
+      const botMessage = { sender: "bot", text: stripMarkdown(data.response) };
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       console.error("Chat error:", error);
@@ -119,7 +127,7 @@ export default function ChatPage() {
           {/* Chat Messages */}
           <div
             style={{
-              height: "400px",
+              height: "600px",
               overflowY: "auto",
               padding: "20px",
               display: "flex",
