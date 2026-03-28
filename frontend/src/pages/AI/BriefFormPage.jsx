@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import zinaCharacter from "../../assets/zina-character.png";
 import CustomCalendar from "../../components/ui/CustomCalendar";
@@ -99,7 +99,7 @@ const handleSubmit = async () => {
               borderRadius: 25,
               cursor: "pointer",
               fontSize: 16,
-              fontWeight: "bold",
+              fontWeight: "bold", fontSize: "34px",
             }}
           >
             Create Another Plan
@@ -192,7 +192,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold",
+            fontWeight: "bold", fontSize: "34px",
             color: "#333",
           }}
         >
@@ -220,7 +220,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold",
+            fontWeight: "bold", fontSize: "34px",
             color: "#333",
           }}
         >
@@ -248,7 +248,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold",
+            fontWeight: "bold", fontSize: "34px",
             color: "#333",
           }}
         >
@@ -266,7 +266,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold",
+            fontWeight: "bold", fontSize: "34px",
             color: "#333",
           }}
         >
@@ -304,7 +304,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold",
+            fontWeight: "bold", fontSize: "34px",
             color: "#333",
           }}
         >
@@ -344,7 +344,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold",
+            fontWeight: "bold", fontSize: "34px",
             color: "#333",
           }}
         >
@@ -382,7 +382,7 @@ const handleSubmit = async () => {
             borderRadius: 25,
             cursor: "pointer",
             fontSize: 16,
-            fontWeight: "bold",
+            fontWeight: "bold", fontSize: "34px",
           }}
         >
           Go Back
@@ -400,7 +400,7 @@ const handleSubmit = async () => {
             borderRadius: 25,
             cursor: loading ? "not-allowed" : "pointer",
             fontSize: 16,
-            fontWeight: "bold",
+            fontWeight: "bold", fontSize: "34px",
           }}
         >
           {loading ? "Creating..." : "Create Road Plan"}
