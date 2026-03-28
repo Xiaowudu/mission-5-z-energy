@@ -1,4 +1,6 @@
 import zLogo from "../assets/z-logo.png";
+import googlePlay from "../assets/google-store-download.png";
+import appStore from "../assets/store-download.png";
 
 export default function Footer() {
   return (
@@ -63,7 +65,7 @@ export default function Footer() {
           rel="noopener noreferrer"
         >
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+            src={googlePlay}
             alt="Get it on Google Play"
             style={{ height: "40px", borderRadius: "7px" }}
           />
@@ -74,7 +76,7 @@ export default function Footer() {
           rel="noopener noreferrer"
         >
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+            src={appStore}
             alt="Download on App Store"
             style={{ height: "40px", borderRadius: "7px" }}
           />
