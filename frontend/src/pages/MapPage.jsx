@@ -44,7 +44,7 @@ function MapPage() {
     <>   
       <div className='Top'>
         <div className="left">
-          <h3 className="title">Your Serch Results</h3>
+          <h3 className="title">Your Search Results</h3>
           <SelectedServices 
             selectedFuels={selectedFuels}
           ></SelectedServices>
