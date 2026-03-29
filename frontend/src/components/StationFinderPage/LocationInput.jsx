@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { fetchSuburbs } from "../../api/stations";
+import locationIcon from "../../assets/services/location-btn.png";
 
-export default function LocationInput({ location, onChange }) {
+export default function LocationInput({ location, onChange, locationSet }) {
   const [suburbs, setSuburbs] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
 
@@ -63,6 +64,7 @@ export default function LocationInput({ location, onChange }) {
             onFocus={() => setShowDropdown(true)}
             onBlur={handleBlur}
             placeholder="Enter suburb or city"
+            className={locationSet ? "input-filled" : "input-empty"}
           />
 
           {showDropdown && suggestions.length > 0 && (
@@ -81,7 +83,11 @@ export default function LocationInput({ location, onChange }) {
         </div>
 
         <button onClick={handleUseMyLocation} className="location-btn">
-          📍
+          <img
+            src={locationIcon}
+            alt="Use my location"
+            className="location-icon"
+          />
         </button>
         <span>or use my location</span>
       </div>

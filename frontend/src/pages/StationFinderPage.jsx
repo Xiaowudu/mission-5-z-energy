@@ -42,7 +42,11 @@ export default function StationFinderPage() {
       </div>
 
       <div className="station-finder-body">
-        <LocationInput location={location} onChange={setLocation} />
+        <LocationInput
+          location={location}
+          onChange={setLocation}
+          locationSet={locationSet}
+        />
 
         <ServiceSelector
           selected={selectedServices}
