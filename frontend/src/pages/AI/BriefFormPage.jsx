@@ -99,7 +99,7 @@ const handleSubmit = async () => {
               borderRadius: 25,
               cursor: "pointer",
               fontSize: 16,
-              fontWeight: "bold", fontSize: "34px",
+              fontWeight: "bold",
             }}
           >
             Create Another Plan
@@ -192,7 +192,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold", fontSize: "34px",
+            fontWeight: "bold",
             color: "#333",
           }}
         >
@@ -220,7 +220,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold", fontSize: "34px",
+            fontWeight: "bold",
             color: "#333",
           }}
         >
@@ -248,7 +248,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold", fontSize: "34px",
+            fontWeight: "bold",
             color: "#333",
           }}
         >
@@ -266,7 +266,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold", fontSize: "34px",
+            fontWeight: "bold",
             color: "#333",
           }}
         >
@@ -304,7 +304,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold", fontSize: "34px",
+            fontWeight: "bold",
             color: "#333",
           }}
         >
@@ -344,7 +344,7 @@ const handleSubmit = async () => {
           style={{
             display: "block",
             marginBottom: 8,
-            fontWeight: "bold", fontSize: "34px",
+            fontWeight: "bold",
             color: "#333",
           }}
         >
@@ -382,7 +382,7 @@ const handleSubmit = async () => {
             borderRadius: 25,
             cursor: "pointer",
             fontSize: 16,
-            fontWeight: "bold", fontSize: "34px",
+            fontWeight: "bold",
           }}
         >
           Go Back
@@ -400,7 +400,7 @@ const handleSubmit = async () => {
             borderRadius: 25,
             cursor: loading ? "not-allowed" : "pointer",
             fontSize: 16,
-            fontWeight: "bold", fontSize: "34px",
+            fontWeight: "bold",
           }}
         >
           {loading ? "Creating..." : "Create Road Plan"}
