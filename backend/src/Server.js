@@ -3,8 +3,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
-const stationRoutes = require("./routes/Stations");
-
+const stationRoutes = require("./routes/stationRoutes");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
