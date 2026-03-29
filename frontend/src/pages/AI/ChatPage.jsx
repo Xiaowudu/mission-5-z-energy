@@ -4,7 +4,7 @@ import zinaCharacter from "../../assets/zina-character.png";
 import micIcon from "../../assets/Mic icon.png";
 import sendIcon from "../../assets/Sent.png";
 import { useVoice } from "../../hooks/useVoice";
-
+import goBackIcon from "../../assets/Go back.png";
 export default function ChatPage() {
   const [messages, setMessages] = useState([
     {
@@ -16,13 +16,14 @@ export default function ChatPage() {
   const [loading, setLoading] = useState(false);
   const [activeFilter, setActiveFilter] = useState(null);
 
-  const stripMarkdown = (text) => text
-    .replace(/\*\*(.*?)\*\*/g, "$1")
-    .replace(/\*(.*?)\*/g, "$1")
-    .replace(/#{1,6} /g, "")
-    .replace(/^[\*\-] /gm, "")
-    .replace(/^\d+\. /gm, "")
-    .trim();
+  const stripMarkdown = (text) =>
+    text
+      .replace(/\*\*(.*?)\*\*/g, "$1")
+      .replace(/\*(.*?)\*/g, "$1")
+      .replace(/#{1,6} /g, "")
+      .replace(/^[*-] /gm, "")
+      .replace(/^\d+\. /gm, "")
+      .trim();
   const navigate = useNavigate();
 
   const messagesEndRef = useRef(null);
@@ -114,6 +115,34 @@ export default function ChatPage() {
           flex: 1,
         }}
       >
+        {/* Top Row - Go Back + Create Plan */}
+        {/* Top Row - Go Back */}
+        <div
+          style={{
+            display: "flex",
+            marginBottom: "12px",
+          }}
+        >
+          <button
+            onClick={() => navigate(-1)}
+            style={{
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "4px",
+            }}
+          >
+            <img
+              src={goBackIcon}
+              alt="Go Back"
+              style={{ width: "116px", height: "87px" }}
+            />
+          </button>
+        </div>
+
         {/* Chat Container */}
         <div
           style={{
@@ -150,8 +179,8 @@ export default function ChatPage() {
                     src={zinaCharacter}
                     alt="Zina"
                     style={{
-                      width: "48px",
-                      height: "48px",
+                      width: "140px",
+                      height: "140px",
                       borderRadius: "0",
                       objectFit: "contain",
                       flexShrink: 0,
@@ -232,8 +261,8 @@ export default function ChatPage() {
                   src={zinaCharacter}
                   alt="Zina"
                   style={{
-                    width: "48px",
-                    height: "48px",
+                    width: "140px",
+                    height: "140px",
                     borderRadius: "0",
                     objectFit: "contain",
                   }}
