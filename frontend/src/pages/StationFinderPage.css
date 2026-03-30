@@ -1,0 +1,395 @@
+/* Accurate Figma Hex Codes  */
+:root {
+  --z-orange: #f26522;
+  --z-navy: #1e196a;
+  --z-navy-dark: #131045;
+  --z-white: #ffffff;
+  --z-off-white: #f8f8f8;
+  --text-body: #353535;
+  --text-placeholder: #a29c9c;
+  --text-button: #ffffff;
+  --fill-disabled: #a6a6a6;
+  --fill-91: #158333;
+  --fill-95: #a60a0a;
+  --fill-diesel: #000000;
+  --border-input: #1e196a;
+  --border-button: #f26522;
+  --bg-page: #f8f8f8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Calibri", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-body);
+}
+
+/* Page Layout */
+.station-finder {
+  width: 100%;
+  background: var(--z-white);
+}
+
+/*  Orange Gradient Hero Banner  */
+.station-finder-hero {
+  background: linear-gradient(to right, #f26522, #fbbc04);
+  padding: 28px;
+  text-align: center;
+  width: 100%;
+}
+
+.station-finder-hero h1 {
+  color: var(--text-button);
+  font-size: 26px;
+  letter-spacing: 2px;
+  font-family: "Courier New", monospace;
+}
+
+/*  Body Content  */
+.station-finder-body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+/*  Location Input  */
+.location-input {
+  padding: 24px 0 0;
+}
+
+.location-input h2 {
+  color: var(--z-navy);
+  font-size: 20px;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.location-input p {
+  color: var(--text-body);
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-align: left;
+  font-family: "Courier New", monospace;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* position: relative needed so dropdown sits below input */
+.input-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+/* White input — before location is entered */
+.input-wrapper input.input-empty {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border-input);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--z-white);
+  color: var(--text-body);
+  outline: none;
+}
+
+/* Navy input — once location has been entered */
+.input-wrapper input.input-filled {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border-input);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--z-navy);
+  color: var(--z-white);
+  outline: none;
+}
+
+.input-wrapper input::placeholder {
+  color: var(--text-placeholder);
+}
+.input-wrapper input:focus {
+  border-color: var(--z-orange);
+}
+
+/*  Autocomplete Dropdown */
+.location-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--z-white);
+  border: 2px solid var(--border-input);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  list-style: none;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--z-navy);
+  border-bottom: 1px solid #e4e3ed;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+.dropdown-item:hover {
+  background: var(--z-orange);
+  color: var(--z-white);
+}
+
+.location-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 50%;
+  background: var(--z-white);
+  border: 2px solid #e4e3ed;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  transition: all 0.18s ease;
+  padding: 0;
+}
+
+.location-btn:hover {
+  background: var(--z-navy);
+  border-color: var(--z-navy);
+}
+
+.location-btn:hover .location-icon {
+  filter: brightness(0) invert(1);
+}
+
+.location-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.input-row > span {
+  font-size: 13px;
+  color: var(--text-body);
+  white-space: nowrap;
+}
+
+/*  Service Selector   */
+.service-selector {
+  padding: 24px 0 0;
+}
+
+.service-selector h2 {
+  color: var(--z-navy);
+  font-size: 20px;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.service-selector p {
+  font-size: 13px;
+  color: var(--text-body);
+  margin-bottom: 16px;
+  text-align: left;
+  font-family: "Courier New", monospace;
+}
+
+.service-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/*  Service Button  */
+.service-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 115px;
+  height: 115px;
+  border: 2px solid var(--border-button);
+  border-radius: 20px;
+  background: var(--z-white);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: "Calibri", sans-serif;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.service-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--z-orange);
+}
+
+/*  PNG Icon Filters  */
+.service-icon-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: none;
+}
+
+/* Greyed out when no location entered */
+.service-btn.disabled .service-icon-img {
+  filter: grayscale(100%) opacity(0.5);
+}
+
+/* White icon on selected and hover */
+.service-btn.selected .service-icon-img,
+.service-btn:not(.disabled):not(.selected):hover .service-icon-img {
+  filter: brightness(0) invert(1);
+}
+
+/*  Disabled state  */
+.service-btn.disabled {
+  border-color: var(--fill-disabled);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.service-btn.disabled .service-label {
+  color: var(--fill-disabled);
+}
+.service-btn.disabled:hover {
+  background: var(--z-white);
+}
+
+/*  Selected state  */
+.service-btn.selected {
+  background: var(--z-navy);
+  border-color: var(--z-navy);
+}
+.service-btn.selected .service-label {
+  color: var(--z-white);
+}
+
+/* Hover state */
+.service-btn:not(.disabled):not(.selected):hover {
+  background: var(--z-orange);
+  border-color: var(--z-orange);
+}
+.service-btn:not(.disabled):not(.selected):hover .service-label {
+  color: var(--z-white);
+}
+.service-btn.selected:not(.disabled):hover {
+  opacity: 0.85;
+}
+
+/* Fuel specific colours  */
+
+/* Z91 — green */
+.service-btn.fuel-91 {
+  border-color: var(--fill-91);
+}
+.service-btn.fuel-91 .service-label {
+  color: var(--fill-91);
+}
+.service-btn.fuel-91:not(.disabled):not(.selected):hover {
+  background: var(--fill-91);
+  border-color: var(--fill-91);
+}
+.service-btn.fuel-91.selected {
+  background: var(--fill-91);
+  border-color: var(--fill-91);
+}
+.service-btn.fuel-91:not(.disabled):not(.selected):hover .service-label,
+.service-btn.fuel-91.selected .service-label {
+  color: var(--z-white);
+}
+
+/* ZX95 — dark red */
+.service-btn.fuel-95 {
+  border-color: var(--fill-95);
+}
+.service-btn.fuel-95 .service-label {
+  color: var(--fill-95);
+}
+.service-btn.fuel-95:not(.disabled):not(.selected):hover {
+  background: var(--fill-95);
+  border-color: var(--fill-95);
+}
+.service-btn.fuel-95.selected {
+  background: var(--fill-95);
+  border-color: var(--fill-95);
+}
+.service-btn.fuel-95:not(.disabled):not(.selected):hover .service-label,
+.service-btn.fuel-95.selected .service-label {
+  color: var(--z-white);
+}
+
+/* Diesel — black */
+.service-btn.fuel-diesel {
+  border-color: var(--fill-diesel);
+}
+.service-btn.fuel-diesel .service-label {
+  color: var(--fill-diesel);
+}
+.service-btn.fuel-diesel:not(.disabled):not(.selected):hover {
+  background: var(--fill-diesel);
+  border-color: var(--fill-diesel);
+}
+.service-btn.fuel-diesel.selected {
+  background: var(--fill-diesel);
+  border-color: var(--fill-diesel);
+}
+.service-btn.fuel-diesel:not(.disabled):not(.selected):hover .service-label,
+.service-btn.fuel-diesel.selected .service-label {
+  color: var(--z-white);
+}
+
+/*  Privacy Note  */
+.privacy-note {
+  margin: 24px 0 0;
+  font-size: 11px;
+  color: var(--text-body);
+  line-height: 1.5;
+  text-align: left;
+  font-family: "Courier New", monospace;
+}
+
+/*  Search Button  */
+.search-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.search-btn {
+  padding: 28px 80px;
+  background: var(--z-orange);
+  color: var(--text-button);
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  font-family: "Calibri", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease;
+  letter-spacing: 1px;
+}
+
+.search-btn:hover {
+  background: var(--z-navy);
+}
+.search-btn:disabled {
+  background: var(--fill-disabled);
+  cursor: not-allowed;
+}

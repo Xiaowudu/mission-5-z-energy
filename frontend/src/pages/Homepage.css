@@ -67,7 +67,11 @@
 
 .hero-btn:hover {
   background-color: #474574;
+}
+
+.hero-btn:active{
   transform: translateY(2px) translateX(2px);
+  box-shadow: none;
 }
 
 .hero-btn-icon {
@@ -153,7 +157,11 @@
 
 .service-btn:hover {
   background-color: #F68C1E;
-  transform: translateY(2px) translateX(2px);
+}
+
+.service-btn:active {
+    transform: translateY(2px) translateX(2px);
+    box-shadow: none;
 }
 
 .service-btn-left {
@@ -189,7 +197,11 @@
 
 .card:hover {
   background-color: #F68C1E;
-  transform: translateY(4px);
+}
+
+.card:active{
+    transform: translateY(4px);
+    box-shadow: none;
 }
 
 .card:hover .card-arrow,
@@ -264,7 +276,11 @@
 
 .sharetank-card:hover {
   background-color: #F68C1E;
-  transform: translateY(4px);
+}
+
+.sharetank-card:active{
+    transform: translateY(4px);
+    box-shadow: none;
 }
 
 .sharetank-card:hover .card-arrow,
