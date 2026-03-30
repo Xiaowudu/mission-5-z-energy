@@ -9,7 +9,6 @@ import ChatPage from "./pages/AI/ChatPage";
 import BriefFormPage from "./pages/AI/BriefFormPage";
 import Zina from './components/Zina'
 import StationFinderPage from './pages/StationFinderPage'
-import MapPage from './pages/MapPage'
 
 function App() {
   return (
