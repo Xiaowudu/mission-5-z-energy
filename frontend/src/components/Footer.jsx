@@ -100,29 +100,92 @@ function Footer() {
         ))}
       </div>
 
-      <div className="footer-apps">
-        <img src={googlePlayImg} alt="Google Play" className="app-badge" />
-        <img src={appStoreImg} alt="App Store" className="app-badge" />
+      {/* App Store Badges */}
+      <div style={{ display: "flex", gap: "12px", marginBottom: "30px" }}>
+        <a
+          href="https://play.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src={googlePlay}
+            alt="Get it on Google Play"
+            style={{ height: "40px", borderRadius: "7px" }}
+          />
+        </a>
+        <a
+          href="https://apps.apple.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src={appStore}
+            alt="Download on App Store"
+            style={{ height: "40px", borderRadius: "7px" }}
+          />
+        </a>
       </div>
 
-      <div className="footer-legal">
+      {/* Footer Links */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "12px",
+          marginBottom: "30px",
+        }}
+      >
         {[
           "Privacy",
-          "Terms of Use",
+          "Terms of use",
           "Fuel Safety Data Sheets",
-          "Investor Relations",
-        ].map((text) => (
-          <a key={text} href="#" className="footer-legal-link">
-            {text}
+          "Investor relations",
+        ].map((link) => (
+          <a
+            key={link}
+            href="#"
+            style={{
+              color: "white",
+              textDecoration: "none",
+              fontSize: "14px",
+              fontFamily: "monospace",
+            }}
+          >
+            {link}
           </a>
         ))}
       </div>
 
-      <p className="footer-copyright">
-        © Z Energy Limited. All trademarks are used under licence.
-      </p>
+      {/* Copyright */}
+      <div
+        style={{
+          borderTop: "1px solid rgba(255,255,255,0.1)",
+          paddingTop: "16px",
+          display: "flex",
+          alignItems: "center",
+          gap: "12px",
+        }}
+      >
+        <img
+          src={zLogo}
+          alt="Z Energy"
+          style={{
+            width: "32px",
+            height: "32px",
+            borderRadius: "50%",
+            objectFit: "cover",
+          }}
+        />
+        <p
+          style={{
+            margin: 0,
+            fontSize: "12px",
+            color: "rgba(255,255,255,0.7)",
+          }}
+        >
+          © Z Energy Limited. All trademarks are used under license.
+        </p>
+      </div>
     </footer>
   );
 }
-
-export default Footer;
