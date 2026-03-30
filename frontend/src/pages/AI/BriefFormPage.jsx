@@ -113,12 +113,13 @@ const handleSubmit = async () => {
   return (
     <div
       style={{
-        maxWidth: 600,
+        maxWidth: 1000,
         margin: "40px auto",
-        padding: 20,
+        padding: "40px 80px",
         background: "#fff",
         borderRadius: 12,
         boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+        textAlign: "left",
       }}
     >
       {/* Zina Header */}
@@ -191,9 +192,10 @@ const handleSubmit = async () => {
         <label
           style={{
             display: "block",
-            marginBottom: 8,
+            marginBottom: 12,
             fontWeight: "bold",
             color: "#333",
+            textAlign: "left",
           }}
         >
           1. What's your starting location?
