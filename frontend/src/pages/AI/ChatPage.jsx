@@ -202,7 +202,7 @@ export default function ChatPage() {
                       position: "relative",
                       background: msg.sender === "user" ? "#4B0082" : "#E4E3ED",
                       border:
-                        msg.sender === "bot" ? "1px solid #1E196A" : "none",
+                        msg.sender === "bot" ? "3px solid #1E196A" : "none",
                       color: msg.sender === "user" ? "#fff" : "#333",
                       lineHeight: 1.5,
                       whiteSpace: "pre-line",
