@@ -14,7 +14,7 @@ import {
 
 import googlePlay from "../assets/google-store-download.png";
 import appStore from "../assets/store-download.png";
-import zLogo from "../assets/z-logo.png"
+import zLogo from "../assets/z-logo.png";
 
 import "./Footer.css";
 

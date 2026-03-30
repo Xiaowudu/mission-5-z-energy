@@ -79,24 +79,25 @@
   height: 30px;
   object-fit: contain;
 }
-
-.most-of-z {
-  background: #fff;
-  padding: 60px 40px;
-}
-
 .most-of-z-title {
   background: #1E196A;
   color: white;
   text-align: center;
-  padding: 30px;
+  padding: 40px;
   font-family: 'Calibri', sans-serif;
   font-size: 45px;
   font-weight: 400;
   letter-spacing: 6px;
   word-spacing: 15px;
-  margin: -60px -40px 40px -40px;
+  margin: -100px -40px 40px -40px;
 }
+
+.most-of-z {
+  background: #fff;
+  padding: 100px 0px
+}
+
+
 
 .most-of-z-subtitle {
   color: #F26522;
@@ -106,17 +107,20 @@
   text-align: center;
   margin-bottom: 16px;
   letter-spacing: 2px;
+  padding-top: 50px;
 }
 
 .most-of-z-text {
   font-family: 'Calibri', sans-serif;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 200;
   text-align: center;
   line-height: 1.8;
   margin-bottom: 32px;
   letter-spacing: 1.2px;
+  word-spacing: 2.5px;
   color: #353535;
+  padding: 0 100px;
 }
 
 .services {
@@ -125,6 +129,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
+  padding: 20px 50px;
 }
 
 .service-icon {
@@ -133,7 +138,7 @@
   object-fit: contain;
 }
 
-.service-btn {
+.service-btn-home {
   background: #F26522;
   color: white;
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
@@ -152,19 +157,20 @@
   gap: 10px;
   letter-spacing: 1.2px;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-  transition: background-color 0.3s ease, transform 0.1s ease;
+  /* transition: background-color 0.3s ease, transform 0.1s ease; */
 }
 
-.service-btn:hover {
+.service-btn-home:hover {
   background-color: #F68C1E;
 }
 
-.service-btn:active {
+.service-btn-home:active {
+  background-color: #F68C1E;
     transform: translateY(2px) translateX(2px);
     box-shadow: none;
 }
 
-.service-btn-left {
+.service-btn-home-left {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -181,8 +187,8 @@
 .cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  padding: 50px 100px;
+  gap: 50px;
+  padding: 100px 140px;
   background: #F8F8F8;
 }
 
@@ -212,11 +218,11 @@
 }
 
 .card-arrow {
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 50px;
   object-fit: contain;
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 30px;
 }
 
 .card-category {
@@ -233,7 +239,7 @@
   font-size: 20px;
   font-weight: 700;
   color: #1E196A;
-  margin-bottom: 12px;
+  margin-bottom: 30px;
   letter-spacing: 5px;
   word-spacing: 4px;
 }
@@ -250,9 +256,11 @@
 .sharetank {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 100px;
+  padding: 60px 100px;
   gap: 24px;
   background: white;
+  justify-content: center;
+  align-items: stretch;
 }
 
 .sharetank-card {
@@ -296,6 +304,8 @@
 .sharetank-image {
   border-radius: 35px;
   overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
@@ -335,7 +345,7 @@
   }
 
   .hero-title {
-    font-size: 25px;
+    font-size: 30px;
     letter-spacing: 3px;
     line-height: 45px;
     word-spacing: 6px;
@@ -349,22 +359,24 @@
 
   .hero-btn {
     font-size: 17px;
-    padding: 6px 20px;
+    padding: 10px 20px;
   }
 
   .most-of-z-title {
-    font-size: 20px;
+    font-size: 25px;
     word-spacing: 8px;
   }
 
   .most-of-z-subtitle {
     font-size: 20px;
     text-align: right;
+    padding: 0 24px;
   }
 
   .most-of-z-text {
     font-size: 18px;
     text-align: right;
+    padding: 0 24px;
   }
 
   .services {
@@ -372,15 +384,15 @@
     align-items: stretch;
   }
 
-  .service-btn {
-    font-size: 15px;
+  .service-btn-home {
+    font-size: 17px;
     width: 100%;
     grid-template-columns: auto 1fr auto;
     justify-content: space-between;
     padding: 15px; 
   }
 
-  .service-btn span {
+  .service-btn-home span {
     text-align: left;
   }
 
@@ -392,12 +404,16 @@
 
   .cards {
     grid-template-columns: 1fr;
-    padding: 24px;
+    padding: 30px;
     gap: 16px;
   }
 
   .card {
     border-radius: 50px;
+  }
+
+  .card-text{
+    font-size: 18px;
   }
 
   .sharetank {
@@ -409,6 +425,7 @@
 
   .sharetank-card {
     border-radius: 50px;
+    
   }
 
   .sharetank-image img {
