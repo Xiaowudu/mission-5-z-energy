@@ -27,6 +27,7 @@ export default function ChatPage() {
   const navigate = useNavigate();
 
   const messagesEndRef = useRef(null);
+  const inputRef = useRef(null); 
 
   const {
     speak,
@@ -83,6 +84,7 @@ export default function ChatPage() {
       ]);
     } finally {
       setLoading(false);
+      inputRef.current?.focus(); // ← ADD THIS
     }
   };
 
@@ -111,44 +113,14 @@ export default function ChatPage() {
           maxWidth: "1200px",
           width: "100%",
           margin: "0 auto",
-          padding: "20px",
+          padding: "20px 0",
           flex: 1,
         }}
       >
-        {/* Top Row - Go Back + Create Plan */}
-        {/* Top Row - Go Back */}
-        <div
-          style={{
-            display: "flex",
-            marginBottom: "12px",
-          }}
-        >
-          <button
-            onClick={() => navigate(-1)}
-            style={{
-              background: "transparent",
-              border: "none",
-              cursor: "pointer",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "4px",
-            }}
-          >
-            <img
-              src={goBackIcon}
-              alt="Go Back"
-              style={{ width: "116px", height: "87px" }}
-            />
-          </button>
-        </div>
-
         {/* Chat Container */}
         <div
           style={{
             background: "#fff",
-            borderRadius: "7px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
             overflow: "hidden",
             marginBottom: "20px",
           }}
@@ -156,7 +128,7 @@ export default function ChatPage() {
           {/* Chat Messages */}
           <div
             style={{
-              height: "600px",
+              flex: 1,
               overflowY: "auto",
               padding: "20px",
               display: "flex",
@@ -175,17 +147,43 @@ export default function ChatPage() {
                 }}
               >
                 {msg.sender === "bot" && (
-                  <img
-                    src={zinaCharacter}
-                    alt="Zina"
+                  <div
                     style={{
-                      width: "140px",
-                      height: "140px",
-                      borderRadius: "0",
-                      objectFit: "contain",
-                      flexShrink: 0,
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: "4px",
                     }}
-                  />
+                  >
+                    {i === 0 && (
+                      <button
+                        onClick={() => navigate(-1)}
+                        style={{
+                          background: "transparent",
+                          border: "none",
+                          cursor: "pointer",
+                          padding: 0,
+                        }}
+                      >
+                        <img
+                          src={goBackIcon}
+                          alt="Go Back"
+                          style={{ width: "60px", height: "45px" }}
+                        />
+                      </button>
+                    )}
+                    <img
+                      src={zinaCharacter}
+                      alt="Zina"
+                      style={{
+                        width: "140px",
+                        height: "140px",
+                        borderRadius: "0",
+                        objectFit: "contain",
+                        flexShrink: 0,
+                      }}
+                    />
+                  </div>
                 )}
 
                 <div
@@ -293,98 +291,123 @@ export default function ChatPage() {
               background:
                 "linear-gradient(to right, #F26522, #F68C1E, #FFD503)",
               padding: "16px 20px",
+              margin: "0 -20px",
+              width: "calc(100% + 40px)",
               display: "flex",
-              gap: "12px",
+              justifyContent: "center",
               alignItems: "center",
             }}
           >
-            {isSupported && (
-              <button
-                onClick={handleVoiceInput}
-                disabled={loading}
-                style={{
-                  background: listening ? "#4B0082" : "transparent",
-                  border: "none",
-                  cursor: loading ? "not-allowed" : "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  animation: listening ? "pulse 1.5s infinite" : "none",
-                }}
-                title="Click to speak"
-              >
-                <img src={micIcon} alt="microphone" width="28" height="28" />
-              </button>
-            )}
-
-            <input
-              type="text"
-              className="chat-input"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyPress={(e) => e.key === "Enter" && handleSend()}
-              placeholder={listening ? "Listening..." : "Ask anything"}
-              disabled={loading || listening}
+            <div
               style={{
-                flex: 1,
-                padding: "12px 16px",
-                border: "2px solid #1E196A",
-                borderRadius: "25px",
-                fontSize: "14px",
-                outline: "none",
-                color: "#333",
-                background: listening ? "#f0f0f0" : "white",
-              }}
-            />
-
-            <button
-              onClick={handleSend}
-              disabled={loading}
-              style={{
-                background: "transparent",
-                border: "none",
-                cursor: loading ? "not-allowed" : "pointer",
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
+                gap: "12px",
+                width: "100%",
               }}
             >
-              <img src={sendIcon} alt="send" width="28" height="28" />
-            </button>
+              <div style={{
+                flex: 1,
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                border: "2px solid #1E196A",
+                borderRadius: "25px",
+                background: listening ? "#f0f0f0" : "white",
+                padding: "4px 12px",
+              }}>
+                <input
+                  type="text"
+                  className="chat-input"
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyPress={(e) => e.key === "Enter" && handleSend()}
+                  placeholder={listening ? "Listening..." : "Ask anything"}
+                  disabled={loading || listening}
+                  style={{
+                    flex: 1,
+                    width: "100%",
+                    minWidth: 0,
+                    padding: "8px 8px",
+                    border: "none",
+                    outline: "none",
+                    fontSize: "14px",
+                    color: "#333",
+                    background: "transparent",
+                  }}
+                />
+                {isSupported && (
+                  <button
+                    onClick={handleVoiceInput}
+                    disabled={loading}
+                    style={{
+                      background: listening ? "#4B0082" : "transparent",
+                      border: "none",
+                      cursor: loading ? "not-allowed" : "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      animation: listening ? "pulse 1.5s infinite" : "none",
+                    }}
+                    title="Click to speak"
+                  >
+                    <img src={micIcon} alt="microphone" width="28" height="28" />
+                  </button>
+                )}
+                <div style={{
+                  width: "1px",
+                  height: "24px",
+                  backgroundColor: "#1E196A",
+                  margin: "0 6px",
+                  opacity: 0.4,
+                }} />
+                <button
+                  onClick={handleSend}
+                  disabled={loading}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    cursor: loading ? "not-allowed" : "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                  }}
+                >
+                  <img src={sendIcon} alt="send" width="28" height="28" />
+                </button>
+              </div>
+            </div>
+          </div>
+          {/* Filter Buttons */}
+          <div
+            style={{
+              display: "flex",
+              gap: "12px",
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
+          >
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                onClick={() => setActiveFilter(filter)}
+                style={{
+                  padding: "10px 20px",
+                  border: `2px solid ${activeFilter === filter ? "#FF6600" : "#ddd"}`,
+                  background: activeFilter === filter ? "#FFF5F0" : "white",
+                  color: activeFilter === filter ? "#FF6600" : "#333",
+                  borderRadius: "20px",
+                  cursor: "pointer",
+                  fontSize: "13px",
+                  fontWeight: activeFilter === filter ? "bold" : "normal",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {filter}
+              </button>
+            ))}
           </div>
         </div>
-
-        {/* Filter Buttons */}
-        <div
-          style={{
-            display: "flex",
-            gap: "12px",
-            flexWrap: "wrap",
-            justifyContent: "center",
-          }}
-        >
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              onClick={() => setActiveFilter(filter)}
-              style={{
-                padding: "10px 20px",
-                border: `2px solid ${activeFilter === filter ? "#FF6600" : "#ddd"}`,
-                background: activeFilter === filter ? "#FFF5F0" : "white",
-                color: activeFilter === filter ? "#FF6600" : "#333",
-                borderRadius: "20px",
-                cursor: "pointer",
-                fontSize: "13px",
-                fontWeight: activeFilter === filter ? "bold" : "normal",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {filter}
-            </button>
-          ))}
-        </div>
       </div>
-
       <style>{`
         @keyframes pulse {
           0%, 100% { transform: scale(1); }

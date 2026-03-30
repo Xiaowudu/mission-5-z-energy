@@ -113,9 +113,9 @@ const handleSubmit = async () => {
   return (
     <div
       style={{
-        maxWidth: 600,
+        maxWidth: 1000,
         margin: "40px auto",
-        padding: 20,
+        padding: "40px 80px",
         background: "#fff",
         borderRadius: 12,
         boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
