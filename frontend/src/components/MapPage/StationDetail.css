@@ -1,0 +1,249 @@
+.station-details{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  padding: 20px;
+}
+.station-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #131045;
+  text-shadow: 4px 0 4px rgba(0,0,0,0.2);
+  text-decoration: underline;
+  text-align: left;
+}
+
+.station-address {
+  font-size: 18px;
+  font-weight: 400;
+  color: #353535;
+  text-align: left;
+}
+
+.travel-container {
+  display: flex;
+  gap: 20px;
+}
+
+.car-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.travel-info {
+  margin-top: 10px;
+}
+
+.travel-time {
+  text-align: left;
+  color: #131045;
+  text-shadow: 4px 0 4px rgba(0,0,0,0.2);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.travel-distance {
+  text-align: left;
+  color: #353535;
+  font-size: 14px;
+}
+
+/* services */
+.station-services {
+  display: grid;
+  gap: 10px;
+  width: 60%;
+}
+
+.services-title {
+  text-align: left;
+  color: #131045;
+  text-decoration: underline;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.services-container{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+
+  flex-wrap: wrap;  
+}
+
+.service-label {
+  border-radius: 17px;
+  color: white;
+  height: 20px;
+  width: 160px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.has-service {
+  background-color: #36AA05;
+}
+
+.no-service {
+  background-color: #A6A6A6;
+  text-decoration: line-through;
+}
+
+/* Fuels */
+.fuels {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  gap: 5px;
+}
+
+.fuel{
+  border-radius: 17px;
+  width: 130px;
+  height: 63px;
+
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  gap: 5px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  background-color: white;
+}
+.z91 {
+  border:2px solid #158333;
+  color: black;
+}
+
+.zx95 {
+  border: 2px solid #F26522;
+  color: #F26522;
+}
+
+.diesel {
+  border: 2px solid #F26522;
+  color: #F26522;
+}
+
+.fuel-icon-z91 {
+  background-image: url("../../assets/91\ icon.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 30px;
+  height: 30px;
+}
+
+.fuel-icon-zx95 {
+  background-image: url("../../assets/95\ icon.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 30px;
+  height: 30px;
+}
+
+.fuel-icon-diesel {
+  background-image: url("../../assets/D\ icon.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 30px;
+  height: 30px;
+}
+
+.station-detail-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+/* directions */
+.direction {
+  background-color: #F26522;
+  color: white;
+
+  width: 200px;
+  height: 60px;
+
+  border: none;
+  border-radius: 20px;
+
+  font-weight: 700;
+  font-size: 16px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 20px;
+
+  position: absolute;
+  bottom: 20px;
+  right: 10px;
+}
+
+.dir-icon {
+  width: 50px;
+  height: 50px;
+}
+
+/* responsive to mobile */
+
+@media (max-width: 768px) {
+  .station-details {
+    display: flex;
+    flex-direction: column;
+    margin: 16px;
+  }
+
+  /* Move the block to the center position */
+  .middle-actions {
+    display: flex;
+    align-items:end;
+    margin: 12px 0;
+    gap: 8px;
+  }
+
+  .fuel-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Optional centering */
+  .fuels {
+    position: static;
+  }
+
+  .direction {
+    position: static;
+
+  }
+
+  .img-wrapper {
+    height: 200px;        /* FIXED HEIGHT */
+    width: 100%;         /* whatever size you want */
+    overflow: hidden;    /* prevents zoom from spilling out */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .station-img {
+    object-fit: cover;
+    transform: translate(-80px, -40px) scale(3);
+    overflow: hidden;
+  }
+
+  .station-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+}

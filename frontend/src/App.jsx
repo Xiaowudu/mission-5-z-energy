@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import Homepage from './pages/Homepage'
 import Zina from './components/Zina'
 import StationFinderPage from './pages/StationFinderPage'
+import MapPage from './pages/MapPage'
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
         <Route path="/" element={<Homepage />} />
         {/* Hunter's station finder page */}
         <Route path="/search" element={<StationFinderPage />} />
-        <Route path="/map" element={<div>Map</div>} />
+        <Route path="/map" element={<MapPage></MapPage>} />
         <Route path="/ai" element={<div>Zina</div>} />
       </Routes>
       <Zina/>
