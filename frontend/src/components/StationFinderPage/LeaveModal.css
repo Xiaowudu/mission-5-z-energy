@@ -1,0 +1,111 @@
+/* Dark semi-transparent overlay covering the whole page */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* White modal card */
+.modal-card {
+  background: var(--z-white);
+  border: 2px solid var(--z-navy);
+  border-radius: 16px;
+  padding: 40px 36px 36px;
+  max-width: 420px;
+  width: 90%;
+  position: relative;
+  text-align: center;
+}
+
+/* X  button */
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--z-navy);
+  font-weight: 700;
+  transition: color 0.18s ease;
+}
+
+.modal-close:hover {
+  color: var(--z-orange);
+}
+
+/* Main message text */
+.modal-message {
+  font-size: 16px;
+  color: var(--z-navy);
+  font-family: "Courier New", monospace;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* Orange warning line */
+.modal-warning {
+  font-size: 15px;
+  color: #d40e0e;
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+/* Button row */
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Leave button  */
+.modal-btn-leave {
+  padding: 12px 20px;
+  border: 2px solid var(--z-navy);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--z-navy);
+  font-size: 14px;
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  max-width: 160px;
+  line-height: 1.4;
+}
+
+.modal-btn-leave:hover {
+  background: var(--z-navy);
+  color: var(--z-white);
+}
+
+/* Stay button  */
+.modal-btn-stay {
+  padding: 12px 20px;
+  border: 2px solid var(--z-orange);
+  border-radius: 50px;
+  background: var(--z-orange);
+  color: var(--z-white);
+  font-size: 14px;
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  max-width: 160px;
+  line-height: 1.4;
+}
+
+.modal-btn-stay:hover {
+  background: var(--z-navy);
+  border-color: var(--z-navy);
+}

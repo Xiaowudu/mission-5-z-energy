@@ -1,0 +1,81 @@
+import z91 from "../../assets/services/91.png";
+import zx95 from "../../assets/services/95.png";
+import payatpump from "../../assets/services/247pay.png";
+import airpump from "../../assets/services/airpump.png";
+import atm from "../../assets/services/atm.png";
+import bathrooms from "../../assets/services/bathroom.png";
+import carwash from "../../assets/services/carwash.png";
+import coffee from "../../assets/services/coffeeandfood.png";
+import zdiesel from "../../assets/services/diesel.png";
+import ev from "../../assets/services/ev.png";
+import longhoses from "../../assets/services/hose.png";
+import lpg from "../../assets/services/lpg.png";
+import paybyplate from "../../assets/services/paybyplate.png";
+import trailerhire from "../../assets/services/trailer.png";
+import truckstop from "../../assets/services/truckstop.png";
+
+const SERVICES = [
+  { id: "Z91 Unleaded", label: "Z91 Unleaded", img: z91, fuelClass: "fuel-91" },
+  {
+    id: "ZX95 Unleaded Premium",
+    label: "ZX95 Unleaded Premium",
+    img: zx95,
+    fuelClass: "fuel-95",
+  },
+  { id: "Z Diesel", label: "Z Diesel", img: zdiesel, fuelClass: "fuel-diesel" },
+  { id: "Pay by Plate", label: "Pay by Plate", img: paybyplate },
+  { id: "24/7 Pay at Pump", label: "24/7 Pay at Pump", img: payatpump },
+  { id: "EV Charging", label: "EV Charging", img: ev },
+  { id: "Bathrooms", label: "Bathrooms", img: bathrooms },
+  { id: "Z Coffee & Food", label: "Z Coffee & Food", img: coffee },
+  { id: "ATM", label: "ATM", img: atm },
+  { id: "Carwash", label: "Carwash", img: carwash },
+  { id: "Air Pump", label: "Air Pump", img: airpump },
+  { id: "Super Long Hoses", label: "Super Long Hoses", img: longhoses },
+  { id: "LPG SWAP'n'GO", label: "LPG SWAP'n'GO", img: lpg },
+  { id: "Trailer Hire", label: "Trailer Hire", img: trailerhire },
+  { id: "Truck Stop", label: "Truck Stop", img: truckstop },
+];
+
+export default function ServiceSelector({ selected, onToggle, locationSet }) {
+  return (
+    <div className="service-selector">
+      <h2>2. What do you need?</h2>
+      <p>You may select multiple options</p>
+
+      <div className="service-grid">
+        {SERVICES.map((service) => {
+          const isSelected = selected.includes(service.id);
+          const isDisabled = !locationSet;
+
+          const classes = [
+            "service-btn",
+            service.fuelClass || "",
+            isSelected && !isDisabled ? "selected" : "",
+            isDisabled ? "disabled" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+
+          return (
+            <button
+              key={service.id}
+              className={classes}
+              onClick={() => !isDisabled && onToggle(service.id)}
+              title={
+                isDisabled ? "Please enter a location first" : service.label
+              }
+            >
+              <img
+                src={service.img}
+                alt={service.label}
+                className="service-icon-img"
+              />
+              <span className="service-label">{service.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
