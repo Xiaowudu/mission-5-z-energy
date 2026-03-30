@@ -1,0 +1,112 @@
+:root {
+  --z-navy-bg: #1e196a;
+  --z-orange-primary: #f26522;
+  --z-orange-hover: #f68c1e;
+  --z-gray-text: #353535;
+  --z-legal-gray: #a6a6a6;
+  --z-white: #ffffff;
+  --z-off-white: #f8f8f8;
+}
+
+.footer {
+  background: var(--z-white);
+  padding: 50px 20px 30px;
+  text-align: center;
+  font-family: "Calibri", sans-serif;
+  border-top: 1px solid var(--z-off-white);
+}
+
+/* Nav Pills */
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.footer-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px;
+  background: var(--z-white);
+  border: 2px solid var(--z-orange-primary);
+  border-radius: 25px;
+  color: var(--z-orange-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  /* Smooth 0.4s lift and color transition */
+  transition: all 0.4s ease;
+}
+
+.footer-nav-btn:hover {
+  background-color: var(--z-orange-hover);
+  border-color: var(--z-orange-hover);
+  color: var(--z-white);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(246, 140, 30, 0.2);
+}
+
+.footer-nav-icon {
+  font-size: 14px;
+}
+
+/* Social Icons */
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.footer-social-btn {
+  color: var(--z-orange-primary);
+  font-size: 24px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.footer-social-btn:hover {
+  color: var(--z-orange-hover);
+  transform: scale(1.1);
+}
+
+/* App Store Badges */
+.footer-apps {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.app-badge {
+  height: 34px;
+  width: auto;
+}
+
+/* Legal & Copyright */
+.footer-legal {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.footer-legal-link {
+  color: var(--z-gray-text);
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.footer-legal-link:hover {
+  color: var(--z-navy-bg);
+}
+
+.footer-copyright {
+  color: #cccccc;
+  font-size: 10px;
+  margin-top: 15px;
+}
