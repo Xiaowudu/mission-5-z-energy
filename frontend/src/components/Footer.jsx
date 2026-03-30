@@ -12,8 +12,9 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa";
 
-import googlePlayImg from "../assets/google-store-download.png";
-import appStoreImg from "../assets/store-download.png";
+import googlePlay from "../assets/google-store-download.png";
+import appStore from "../assets/store-download.png";
+import zLogo from "../assets/z-logo.png"
 
 import "./Footer.css";
 
@@ -189,3 +190,5 @@ function Footer() {
     </footer>
   );
 }
+
+export default Footer
