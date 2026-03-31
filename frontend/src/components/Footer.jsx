@@ -15,8 +15,7 @@ import {
 import googlePlay from "../assets/google-store-download.png";
 import appStore from "../assets/store-download.png";
 import zLogo from "../assets/z-logo.png";
-
-import "./Footer.css";
+import styles from "./Footer.module.css";
 
 const NAV_LINKS = [
   {
@@ -69,32 +68,41 @@ const SOCIAL_LINKS = [
   },
 ];
 
+const LEGAL_LINKS = [
+  "Privacy",
+  "Terms of use",
+  "Fuel Safety Data Sheets",
+  "Investor relations",
+];
+
 function Footer() {
   const navigate = useNavigate();
 
   return (
-    <footer className="footer">
-      <div className="footer-nav">
+    <footer className={styles.footer}>
+      {/* Nav Pills */}
+      <div className={styles.footerNav}>
         {NAV_LINKS.map((link) => (
           <button
             key={link.label}
-            className="footer-nav-btn"
+            className={styles.footerNavBtn}
             onClick={() => link.functional && navigate(link.path)}
           >
-            <span className="footer-nav-icon">{link.icon}</span>
+            <span className={styles.footerNavIcon}>{link.icon}</span>
             {link.label}
           </button>
         ))}
       </div>
 
-      <div className="footer-social">
+      {/* Social Icons */}
+      <div className={styles.footerSocial}>
         {SOCIAL_LINKS.map((link) => (
           <a
             key={link.label}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="footer-social-btn"
+            className={styles.footerSocialBtn}
           >
             {link.icon}
           </a>
@@ -102,7 +110,7 @@ function Footer() {
       </div>
 
       {/* App Store Badges */}
-      <div style={{ display: "flex", gap: "12px", marginBottom: "30px" }}>
+      <div className={styles.footerApps}>
         <a
           href="https://play.google.com"
           target="_blank"
@@ -111,7 +119,7 @@ function Footer() {
           <img
             src={googlePlay}
             alt="Get it on Google Play"
-            style={{ height: "40px", borderRadius: "7px" }}
+            className={styles.appBadge}
           />
         </a>
         <a
@@ -122,36 +130,15 @@ function Footer() {
           <img
             src={appStore}
             alt="Download on App Store"
-            style={{ height: "40px", borderRadius: "7px" }}
+            className={styles.appBadge}
           />
         </a>
       </div>
 
-      {/* Footer Links */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "12px",
-          marginBottom: "30px",
-        }}
-      >
-        {[
-          "Privacy",
-          "Terms of use",
-          "Fuel Safety Data Sheets",
-          "Investor relations",
-        ].map((link) => (
-          <a
-            key={link}
-            href="#"
-            style={{
-              color: "white",
-              textDecoration: "none",
-              fontSize: "14px",
-              fontFamily: "monospace",
-            }}
-          >
+      {/* Legal Links */}
+      <div className={styles.footerLegal}>
+        {LEGAL_LINKS.map((link) => (
+          <a key={link} href="#" className={styles.footerLegalLink}>
             {link}
           </a>
         ))}
@@ -164,6 +151,7 @@ function Footer() {
           paddingTop: "16px",
           display: "flex",
           alignItems: "center",
+          justifyContent: "center",
           gap: "12px",
         }}
       >
@@ -177,13 +165,7 @@ function Footer() {
             objectFit: "cover",
           }}
         />
-        <p
-          style={{
-            margin: 0,
-            fontSize: "12px",
-            color: "rgba(255,255,255,0.7)",
-          }}
-        >
+        <p className={styles.footerCopyright}>
           © Z Energy Limited. All trademarks are used under license.
         </p>
       </div>
@@ -191,4 +173,4 @@ function Footer() {
   );
 }
 
-export default Footer
+export default Footer;
