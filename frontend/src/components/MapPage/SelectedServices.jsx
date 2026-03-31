@@ -1,14 +1,12 @@
 import { useState } from "react";
 
-function SelectedServices({selectedFuels}) {
-    
-    const [selectedServices, setSelectedServices] = useState(['Carwash','ATM']);
+function SelectedServices({selectedFuels, selectedServices}) {
     return (
       <>
         <div className="selected-container">
           {selectedFuels.map((fuel)=>
             <div className="selected" key={fuel}>
-              {fuel.split(" ")[0]}
+              {fuel}
             </div>
           )}
           {selectedServices.map((service)=>
