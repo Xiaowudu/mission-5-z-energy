@@ -1,11 +1,16 @@
 import { useState } from "react";
+import { FUEL_TYPES, SERVICE_TYPES } from "./FuelServiceType";
 import dropdown from "../../assets/dropdown.png"
+import { useEffect } from "react";
 
 
 const FilterButtonMultiSelectPopup = ({ label, options, open, setOpen, selected, setSelected }) => {
   const isOpen = open === label;
   const toggleOption = (option) => {
     if (selected.includes(option)) {
+      if (selected.length === 1) {
+      return; // do nothing
+      }
       setSelected(selected.filter(item => item !== option));
     } else {
       setSelected([...selected, option]);
@@ -72,22 +77,34 @@ const FilterButtonSingleSelectPopup = ({ label, options, open, setOpen, selected
   );
 };
 
-const FilterBar=({setSelectedFuels}) => {
+const FilterBar=({selectedFuels, selectedServices, setSelectedFuels, setSelectedServices}) => {
   const [openPopup, setOpenPopup] = useState(null);
-  const [fuel, setFuel] = useState(['Z91 Unleaded']);
-  const [services, setServices] = useState([]);
+  const [fuel, setFuel] = useState([]);
+  const [service, setService] = useState([]);
   const [sort, setSort] = useState('Closest');
 
+  useEffect(()=>{
+    setFuel(selectedFuels);
+  }, [selectedFuels]);
+
+  useEffect(()=>{
+    setService(selectedServices);
+  }, [selectedServices]); 
+  
   const setFuels =(fuels)=>{
     setFuel(fuels);
     setSelectedFuels(fuels);
+  }
+  const setServices =(services)=>{
+    setService(services);
+    setSelectedServices(services);
   }
   return (
     <>
       <div className="filter-bar">
         <FilterButtonMultiSelectPopup 
           label="Fuel"
-          options={['Z91 Unleaded', 'ZX95 Premium', 'Diesel']}
+          options={FUEL_TYPES}
           open={openPopup}
           setOpen={setOpenPopup}
           selected={fuel}
@@ -96,10 +113,10 @@ const FilterBar=({setSelectedFuels}) => {
 
         <FilterButtonMultiSelectPopup 
           label="Services"
-          options={['Carwash', 'ATM', 'Shop']}
+          options={SERVICE_TYPES}
           open={openPopup}
           setOpen={setOpenPopup}
-          selected={services}
+          selected={service}
           setSelected={setServices}
         />
 
