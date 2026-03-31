@@ -11,7 +11,11 @@ const PORT = process.env.PORT || 5010;
 app.use(cors());
 app.use(express.json());
 
-app.use("/api/stations", stationRoutes); // ← uncomment once Hunter pushes the fix
+
+app.use("/api/stations", stationRoutes);
+
+
+
 app.use("/api/ai", require("./routes/ai"));
 
 mongoose
