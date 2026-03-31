@@ -70,7 +70,7 @@ const valueToLabel = {
 };
 
 const StationDetail = ({detail, isMobile, handleClose})=>{
-  const station = stationData;
+  const station = detail || stationData;
   
   const mobileFuelOptions = Fuels
     .filter(fuel => station.fuelPrices[fuel])

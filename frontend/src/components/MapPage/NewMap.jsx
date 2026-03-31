@@ -51,7 +51,7 @@ function NewMap({onClickMarker, stations}) {
           <ColorMarker 
             position={station.pos} 
             price={station.price} 
-            onClick={onClickMarker} 
+            onClick={()=>onClickMarker(index)} 
             marker={markerColors[index]}
             key ={index} >
           </ColorMarker>
