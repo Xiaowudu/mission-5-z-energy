@@ -13,7 +13,7 @@ function NavBar({ isOpen, onClose }) {
           <NavLink to="/">
             <img src={home} alt="Home" className="nav-desktop-home" />
           </NavLink>
-          <NavLink to="/stations">
+          <NavLink to="/search">
             {({ isActive }) => (
               <>Find a Z station {!isActive && <FontAwesomeIcon icon={faArrowRight} />}</>
             )}
@@ -52,7 +52,7 @@ function NavBar({ isOpen, onClose }) {
               <img src={profileIcon} alt="Profile" className="nav-profile-icon" /> Login/Register
             </button>
             <nav className="nav-links">
-              <NavLink to="/stations" onClick={onClose}>
+              <NavLink to="/search" onClick={onClose}>
                 {({ isActive }) => (
                   <>Find a Z station {!isActive && <FontAwesomeIcon icon={faArrowRight} className="nav-arrow" />}</>
                 )}
