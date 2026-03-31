@@ -74,8 +74,12 @@
 }
 
 .service-label {
+  display: flex;
+  align-items: center;     /* vertical center */
+  justify-content: center; /* horizontal center */
+
   border-radius: 17px;
-  color: white;
+  color: white !important;
   height: 20px;
   width: 160px;
   font-size: 12px;
