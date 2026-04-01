@@ -1,11 +1,16 @@
 import { useState } from "react";
+import { FUEL_TYPES, SERVICE_TYPES } from "./FuelServiceType";
 import dropdown from "../../assets/dropdown.png"
-
+import { useEffect } from "react";
+import { searchStationsWithSort } from "../../api/Sort";
 
 const FilterButtonMultiSelectPopup = ({ label, options, open, setOpen, selected, setSelected }) => {
   const isOpen = open === label;
   const toggleOption = (option) => {
     if (selected.includes(option)) {
+      if (selected.length === 1) {
+      return; // do nothing
+      }
       setSelected(selected.filter(item => item !== option));
     } else {
       setSelected([...selected, option]);
@@ -72,22 +77,67 @@ const FilterButtonSingleSelectPopup = ({ label, options, open, setOpen, selected
   );
 };
 
-const FilterBar=({setSelectedFuels}) => {
-  const [openPopup, setOpenPopup] = useState(null);
-  const [fuel, setFuel] = useState(['Z91 Unleaded']);
-  const [services, setServices] = useState([]);
-  const [sort, setSort] = useState('Closest');
+const SORT_MAPPING = {
+  "Lowest Price": "price",
+  "Best Reviews": "reviews",
+  "Closest": "distance",
+};
 
+const FilterBar=({selectedFuels, selectedServices, setSelectedFuels, setSelectedServices, updateStations, location}) => {
+  const [openPopup, setOpenPopup] = useState(null);
+  const [fuel, setFuel] = useState([]);
+  const [service, setService] = useState([]);
+  const [sort, setSort] = useState();
+  const [initialized, setInitialized] = useState(false);
+
+  useEffect(()=>{
+    setFuel(selectedFuels);
+  }, [selectedFuels]);
+
+  useEffect(()=>{
+    setService(selectedServices);
+  }, [selectedServices]); 
+  
   const setFuels =(fuels)=>{
     setFuel(fuels);
     setSelectedFuels(fuels);
+    setInitialized(true);
   }
+  const setServices =(services)=>{
+    setService(services);
+    setSelectedServices(services);
+    setInitialized(true);
+  }
+
+  const setSortOption = (sortOption) => {
+    setSort(sortOption);
+    setInitialized(true);
+  }
+
+  useEffect(() => {
+    if (!initialized) return;
+
+    const updateSearch= async () => {
+      try {
+        const allServices = [...fuel, ...service];
+        console.log(sort);
+        const stations = await searchStationsWithSort(location, allServices, SORT_MAPPING[sort]);
+        updateStations(stations);
+      } catch (err) {
+        console.error("Search failed:", err);
+        alert("Failed to fetch sorted stations. Please try again.");
+      }
+    }
+
+    updateSearch();
+  }, [sort, fuel, service]);
+
   return (
     <>
       <div className="filter-bar">
         <FilterButtonMultiSelectPopup 
           label="Fuel"
-          options={['Z91 Unleaded', 'ZX95 Premium', 'Diesel']}
+          options={FUEL_TYPES}
           open={openPopup}
           setOpen={setOpenPopup}
           selected={fuel}
@@ -96,10 +146,10 @@ const FilterBar=({setSelectedFuels}) => {
 
         <FilterButtonMultiSelectPopup 
           label="Services"
-          options={['Carwash', 'ATM', 'Shop']}
+          options={SERVICE_TYPES}
           open={openPopup}
           setOpen={setOpenPopup}
-          selected={services}
+          selected={service}
           setSelected={setServices}
         />
 
@@ -109,7 +159,7 @@ const FilterBar=({setSelectedFuels}) => {
           open={openPopup}
           setOpen={setOpenPopup}
           selected={sort}
-          setSelected={setSort}
+          setSelected={setSortOption}
         />
       </div>
     </>

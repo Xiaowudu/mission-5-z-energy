@@ -17,59 +17,47 @@
   --bg-page: #f8f8f8;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: "Calibri", sans-serif;
-  background: var(--bg-page);
-  color: var(--text-body);
-}
-
 /* Page Layout */
-.station-finder {
+.stationFinder {
   width: 100%;
   background: var(--z-white);
 }
 
-/*  Orange Gradient Hero Banner  */
-.station-finder-hero {
+/* Orange Gradient Hero Banner */
+.stationFinderHero {
   background: linear-gradient(to right, #f26522, #fbbc04);
   padding: 28px;
   text-align: center;
   width: 100%;
 }
 
-.station-finder-hero h1 {
+.stationFinderHero h1 {
   color: var(--text-button);
   font-size: 26px;
   letter-spacing: 2px;
   font-family: "Courier New", monospace;
 }
 
-/*  Body Content  */
-.station-finder-body {
+/* Body Content */
+.stationFinderBody {
   max-width: 760px;
   margin: 0 auto;
   padding: 0 24px 48px;
 }
 
-/*  Location Input  */
-.location-input {
+/* Location Input */
+.locationInput {
   padding: 24px 0 0;
 }
 
-.location-input h2 {
+.locationInput h2 {
   color: var(--z-navy);
   font-size: 20px;
   margin-bottom: 4px;
   text-align: left;
 }
 
-.location-input p {
+.locationInput p {
   color: var(--text-body);
   font-size: 13px;
   margin-bottom: 16px;
@@ -77,20 +65,20 @@ body {
   font-family: "Courier New", monospace;
 }
 
-.input-row {
+.inputRow {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 /* position: relative needed so dropdown sits below input */
-.input-wrapper {
+.inputWrapper {
   flex: 1;
   position: relative;
 }
 
 /* White input — before location is entered */
-.input-wrapper input.input-empty {
+.inputWrapper input.inputEmpty {
   width: 100%;
   padding: 12px 16px;
   border: 2px solid var(--border-input);
@@ -102,7 +90,7 @@ body {
 }
 
 /* Navy input — once location has been entered */
-.input-wrapper input.input-filled {
+.inputWrapper input.inputFilled {
   width: 100%;
   padding: 12px 16px;
   border: 2px solid var(--border-input);
@@ -113,15 +101,16 @@ body {
   outline: none;
 }
 
-.input-wrapper input::placeholder {
+.inputWrapper input::placeholder {
   color: var(--text-placeholder);
 }
-.input-wrapper input:focus {
+
+.inputWrapper input:focus {
   border-color: var(--z-orange);
 }
 
-/*  Autocomplete Dropdown */
-.location-dropdown {
+/* Autocomplete Dropdown */
+.locationDropdown {
   position: absolute;
   top: 100%;
   left: 0;
@@ -135,7 +124,7 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-.dropdown-item {
+.dropdownItem {
   padding: 10px 16px;
   cursor: pointer;
   font-size: 14px;
@@ -143,15 +132,16 @@ body {
   border-bottom: 1px solid #e4e3ed;
 }
 
-.dropdown-item:last-child {
+.dropdownItem:last-child {
   border-bottom: none;
 }
-.dropdown-item:hover {
+
+.dropdownItem:hover {
   background: var(--z-orange);
   color: var(--z-white);
 }
 
-.location-btn {
+.locationBtn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,39 +157,39 @@ body {
   padding: 0;
 }
 
-.location-btn:hover {
+.locationBtn:hover {
   background: var(--z-navy);
   border-color: var(--z-navy);
 }
 
-.location-btn:hover .location-icon {
+.locationBtn:hover .locationIcon {
   filter: brightness(0) invert(1);
 }
 
-.location-icon {
+.locationIcon {
   width: 30px;
   height: 30px;
 }
 
-.input-row > span {
+.inputRow > span {
   font-size: 13px;
   color: var(--text-body);
   white-space: nowrap;
 }
 
-/*  Service Selector   */
-.service-selector {
+/* Service Selector */
+.serviceSelector {
   padding: 24px 0 0;
 }
 
-.service-selector h2 {
+.serviceSelector h2 {
   color: var(--z-navy);
   font-size: 20px;
   margin-bottom: 4px;
   text-align: left;
 }
 
-.service-selector p {
+.serviceSelector p {
   font-size: 13px;
   color: var(--text-body);
   margin-bottom: 16px;
@@ -207,15 +197,15 @@ body {
   font-family: "Courier New", monospace;
 }
 
-.service-grid {
+.serviceGrid {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
 }
 
-/*  Service Button  */
-.service-btn {
+/* Service Button */
+.serviceBtn {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -234,14 +224,14 @@ body {
   line-height: 1.2;
 }
 
-.service-label {
+.serviceLabel {
   font-size: 11px;
   font-weight: 600;
   color: var(--z-orange);
 }
 
-/*  PNG Icon Filters  */
-.service-icon-img {
+/* PNG Icon Filters */
+.serviceIconImg {
   width: 38px;
   height: 38px;
   object-fit: contain;
@@ -249,114 +239,129 @@ body {
 }
 
 /* Greyed out when no location entered */
-.service-btn.disabled .service-icon-img {
+.serviceBtn.disabled .serviceIconImg {
   filter: grayscale(100%) opacity(0.5);
 }
 
 /* White icon on selected and hover */
-.service-btn.selected .service-icon-img,
-.service-btn:not(.disabled):not(.selected):hover .service-icon-img {
+.serviceBtn.selected .serviceIconImg,
+.serviceBtn:not(.disabled):not(.selected):hover .serviceIconImg {
   filter: brightness(0) invert(1);
 }
 
-/*  Disabled state  */
-.service-btn.disabled {
+/* Disabled state */
+.serviceBtn.disabled {
   border-color: var(--fill-disabled);
   cursor: not-allowed;
   opacity: 0.7;
 }
-.service-btn.disabled .service-label {
+
+.serviceBtn.disabled .serviceLabel {
   color: var(--fill-disabled);
 }
-.service-btn.disabled:hover {
+
+.serviceBtn.disabled:hover {
   background: var(--z-white);
 }
 
-/*  Selected state  */
-.service-btn.selected {
+/* Selected state */
+.serviceBtn.selected {
   background: var(--z-navy);
   border-color: var(--z-navy);
 }
-.service-btn.selected .service-label {
+
+.serviceBtn.selected .serviceLabel {
   color: var(--z-white);
 }
 
 /* Hover state */
-.service-btn:not(.disabled):not(.selected):hover {
+.serviceBtn:not(.disabled):not(.selected):hover {
   background: var(--z-orange);
   border-color: var(--z-orange);
 }
-.service-btn:not(.disabled):not(.selected):hover .service-label {
+
+.serviceBtn:not(.disabled):not(.selected):hover .serviceLabel {
   color: var(--z-white);
 }
-.service-btn.selected:not(.disabled):hover {
+
+.serviceBtn.selected:not(.disabled):hover {
   opacity: 0.85;
 }
 
-/* Fuel specific colours  */
-
 /* Z91 — green */
-.service-btn.fuel-91 {
+.fuel91 {
   border-color: var(--fill-91);
 }
-.service-btn.fuel-91 .service-label {
+
+.fuel91 .serviceLabel {
   color: var(--fill-91);
 }
-.service-btn.fuel-91:not(.disabled):not(.selected):hover {
+
+.fuel91:not(.disabled):not(.selected):hover {
   background: var(--fill-91);
   border-color: var(--fill-91);
 }
-.service-btn.fuel-91.selected {
+
+.fuel91.selected {
   background: var(--fill-91);
   border-color: var(--fill-91);
 }
-.service-btn.fuel-91:not(.disabled):not(.selected):hover .service-label,
-.service-btn.fuel-91.selected .service-label {
+
+.fuel91:not(.disabled):not(.selected):hover .serviceLabel,
+.fuel91.selected .serviceLabel {
   color: var(--z-white);
 }
 
 /* ZX95 — dark red */
-.service-btn.fuel-95 {
+.fuel95 {
   border-color: var(--fill-95);
 }
-.service-btn.fuel-95 .service-label {
+
+.fuel95 .serviceLabel {
   color: var(--fill-95);
 }
-.service-btn.fuel-95:not(.disabled):not(.selected):hover {
+
+.fuel95:not(.disabled):not(.selected):hover {
   background: var(--fill-95);
   border-color: var(--fill-95);
 }
-.service-btn.fuel-95.selected {
+
+.fuel95.selected {
   background: var(--fill-95);
   border-color: var(--fill-95);
 }
-.service-btn.fuel-95:not(.disabled):not(.selected):hover .service-label,
-.service-btn.fuel-95.selected .service-label {
+
+.fuel95:not(.disabled):not(.selected):hover .serviceLabel,
+.fuel95.selected .serviceLabel {
   color: var(--z-white);
 }
 
 /* Diesel — black */
-.service-btn.fuel-diesel {
+.fuelDiesel {
   border-color: var(--fill-diesel);
 }
-.service-btn.fuel-diesel .service-label {
+
+.fuelDiesel .serviceLabel {
   color: var(--fill-diesel);
 }
-.service-btn.fuel-diesel:not(.disabled):not(.selected):hover {
+
+.fuelDiesel:not(.disabled):not(.selected):hover {
   background: var(--fill-diesel);
   border-color: var(--fill-diesel);
 }
-.service-btn.fuel-diesel.selected {
+
+.fuelDiesel.selected {
   background: var(--fill-diesel);
   border-color: var(--fill-diesel);
 }
-.service-btn.fuel-diesel:not(.disabled):not(.selected):hover .service-label,
-.service-btn.fuel-diesel.selected .service-label {
+
+.fuelDiesel:not(.disabled):not(.selected):hover .serviceLabel,
+.fuelDiesel.selected .serviceLabel {
   color: var(--z-white);
 }
 
-/*  Privacy Note  */
-.privacy-note {
+/* Privacy Note */
+.privacyNote {
   margin: 24px 0 0;
   font-size: 11px;
   color: var(--text-body);
@@ -365,14 +370,14 @@ body {
   font-family: "Courier New", monospace;
 }
 
-/*  Search Button  */
-.search-btn-wrapper {
+/* Search Button */
+.searchBtnWrapper {
   display: flex;
   justify-content: center;
   margin-top: 32px;
 }
 
-.search-btn {
+.searchBtn {
   padding: 28px 80px;
   background: var(--z-orange);
   color: var(--text-button);
@@ -386,10 +391,11 @@ body {
   letter-spacing: 1px;
 }
 
-.search-btn:hover {
+.searchBtn:hover {
   background: var(--z-navy);
 }
-.search-btn:disabled {
+
+.searchBtn:disabled {
   background: var(--fill-disabled);
   cursor: not-allowed;
 }

@@ -6,7 +6,7 @@ import greenMarker from "../../assets/Green Marker.png";
 import yellowMarker from "../../assets/Yellow Marker.png";
 import redMarker from "../../assets/Red Marker.png";
 
-function NewMap({onClickMarker, stations}) {
+function NewMap({onClickMarker, stations, setLocation}) {
   const stationPos = {lat: -36.8495895, lng: 174.774894}
   const [currentLocation, setCurrentLocation] = useState({lat: -36.85, lng: 174.76});
   const markerColors = [greenMarker, yellowMarker, redMarker];
@@ -18,6 +18,7 @@ function NewMap({onClickMarker, stations}) {
           (position) => {
             const { latitude, longitude } = position.coords;
             setCurrentLocation({ lat: latitude, lng: longitude });
+            setLocation({ lat: latitude, lng: longitude });
           },
           (error) => {
             console.error("Error getting current position:", error);

@@ -3,20 +3,12 @@ import { useLocation } from "react-router-dom";
 import NewMap from "../components/MapPage/NewMap";
 import SelectedServices from "../components/MapPage/SelectedServices";
 import FilterBar from "../components/MapPage/FilterBar";
+import { FUEL_TYPES, SERVICE_TYPES, FUEL_TYPE_MAPPING } from "../components/MapPage/FuelServiceType";
+
 import StationDetail from "../components/MapPage/StationDetail";
 import stationList from "../../test/testData";
 import './MapPage.css';
 
-const stationsPos = [
-  {
-    pos: {lat: -36.8495895, lng: 174.774894},
-    price: 1.99
-  },
-  {
-    pos: {lat: -36.8685, lng: 174.7762},
-    price: 2.55
-  },
-];
 
 const convertToPos = (stations, fuel) => {
   return stations.map(station => ({
@@ -29,14 +21,36 @@ const convertToPos = (stations, fuel) => {
 }
 
 function MapPage() {
-  const location = useLocation();
-  console.log(location);
-  
-  const [selectedFuels, setSelectedFuels]= useState(['Z91']);
+  const [selectedFuels, setSelectedFuels]= useState([FUEL_TYPES[0]]);
+  const [selectedServices, setSelectedServices] = useState([SERVICE_TYPES[0]]);
   const [stations, setStations] = useState(stationList);
-
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [selectedStation, setSelectedStation] = useState(null);
+  const [currentLocation, setCurrentLocation] = useState({lat: -36.85, lng: 174.76});
+  const [stationPos, setStationPos] = useState(convertToPos(stations, selectedFuels[0].toLowerCase().split(" ")[0]));
+
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location?.state?.services) {
+      const fuels = location.state.services.filter(item =>
+        FUEL_TYPES.some(fuel => item.includes(fuel))
+      );
+      setSelectedFuels(fuels);
+
+      const services = location.state.services.filter(item =>
+        SERVICE_TYPES.some(service => item.includes(service))
+      );
+      setSelectedServices(services);
+      if(location.state.results) {
+        setStations(location.state.results); // Use passed stations or fallback to test data
+        const fuelType = FUEL_TYPE_MAPPING[selectedFuels[0]];
+        const stationsPos = convertToPos(location.state.results, fuelType);
+        setStationPos(stationsPos);
+      }
+    }
+  }, [location?.state]); // run only when services change
+
 
   useEffect(() => {
     const handleResize = () => {
@@ -53,9 +67,14 @@ function MapPage() {
       setSelectedStation(index);
     }
   };
-  
-  const stationsPos = convertToPos(stations, selectedFuels[0].toLowerCase().replace(/\s/g, ''));
 
+  const handleUpdateStations = (newStations) => {
+    setStations(newStations);  
+    const fuelType = FUEL_TYPE_MAPPING[selectedFuels[0]];
+    const stationsPos = convertToPos(newStations, fuelType);
+    setStationPos(stationsPos);
+  };
+  
   return (
     <>   
       <div className='Top'>
@@ -63,11 +82,17 @@ function MapPage() {
           <h3 className="title">Your Serch Results</h3>
           <SelectedServices 
             selectedFuels={selectedFuels}
+            selectedServices={selectedServices}
           ></SelectedServices>
         </div>
         <div className="right">
           <FilterBar
+            selectedFuels={selectedFuels}
+            selectedServices={selectedServices}
             setSelectedFuels={setSelectedFuels}
+            setSelectedServices={setSelectedServices}
+            updateStations={handleUpdateStations}
+            location={currentLocation}
           ></FilterBar>
         </div>
       </div>
@@ -85,7 +110,7 @@ function MapPage() {
           )}
         </div>
         <div className="map-container">  
-          <NewMap onClickMarker={handleMarkerClick} stations={stationsPos}></NewMap>
+          <NewMap onClickMarker={handleMarkerClick} stations={stationPos} setLocation={setCurrentLocation}></NewMap>
         </div>
 
       </div>
