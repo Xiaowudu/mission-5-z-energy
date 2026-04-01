@@ -27,7 +27,7 @@ function MapPage() {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [selectedStation, setSelectedStation] = useState(null);
   const [currentLocation, setCurrentLocation] = useState({lat: -36.85, lng: 174.76});
-  const [stationPos, setStationPos] = useState(convertToPos(stations, selectedFuels[0].toLowerCase().split(" ")[0]));
+  const [stationPos, setStationPos] = useState(convertToPos(stations, FUEL_TYPE_MAPPING[selectedFuels[0]]));
   const [start, setStart] = useState(null);
   const [destination, setDestination] = useState(null);
 
