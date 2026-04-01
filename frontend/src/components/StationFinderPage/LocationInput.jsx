@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { fetchSuburbs } from "../../api/stations";
 import locationIcon from "../../assets/services/location-btn.png";
+import styles from "../../pages/StationFinderPage.module.css";
 
 export default function LocationInput({ location, onChange, locationSet }) {
   const [suburbs, setSuburbs] = useState([]);
@@ -49,14 +50,14 @@ export default function LocationInput({ location, onChange, locationSet }) {
   }
 
   return (
-    <div className="location-input">
-      <h2>1. Where's your next stop?*</h2>
+    <div className={styles.locationInput}>
+      <h2>1. Where's your next stop?</h2>
       <p>
         Enter your location to find Z stations and services along your route
       </p>
 
-      <div className="input-row">
-        <div className="input-wrapper">
+      <div className={styles.inputRow}>
+        <div className={styles.inputWrapper}>
           <input
             type="text"
             value={location}
@@ -64,16 +65,16 @@ export default function LocationInput({ location, onChange, locationSet }) {
             onFocus={() => setShowDropdown(true)}
             onBlur={handleBlur}
             placeholder="Enter suburb or city"
-            className={locationSet ? "input-filled" : "input-empty"}
+            className={locationSet ? styles.inputFilled : styles.inputEmpty}
           />
 
           {showDropdown && suggestions.length > 0 && (
-            <ul className="location-dropdown">
+            <ul className={styles.locationDropdown}>
               {suggestions.map((suburb) => (
                 <li
                   key={suburb}
                   onMouseDown={() => handleSelect(suburb)}
-                  className="dropdown-item"
+                  className={styles.dropdownItem}
                 >
                   {suburb}
                 </li>
@@ -82,11 +83,11 @@ export default function LocationInput({ location, onChange, locationSet }) {
           )}
         </div>
 
-        <button onClick={handleUseMyLocation} className="location-btn">
+        <button onClick={handleUseMyLocation} className={styles.locationBtn}>
           <img
             src={locationIcon}
             alt="Use my location"
-            className="location-icon"
+            className={styles.locationIcon}
           />
         </button>
         <span>or use my location</span>
