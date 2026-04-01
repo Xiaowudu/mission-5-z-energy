@@ -87,6 +87,12 @@ const StationDetail = ({detail, isMobile, handleClose})=>{
     setOpenPopup(null);
   }
 
+  const handleOpenGoogleMaps = ()=>{
+    const [lng, lat] = station.location.coordinates;
+    const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+    window.open(url, "_blank");
+  }
+
   return(
     <div className="station-container"> 
       {isMobile&&(      
@@ -106,9 +112,9 @@ const StationDetail = ({detail, isMobile, handleClose})=>{
         </div>
 
         <div className="middle-actions">
-          <button className="direction">
+          <button className="direction" onClick={handleOpenGoogleMaps}>
             <div>Get Directions</div>
-            <img src= {dirIcon} className="dir-icon"></img>
+            <img src= {dirIcon} className="dir-icon" ></img>
           </button>
           
           {isMobile?(

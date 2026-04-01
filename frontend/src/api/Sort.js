@@ -12,7 +12,7 @@ export async function searchStationsWithSort(location, services, sort) {
     params.append("location", `${location.lat},${location.lng}`);
   }
   console.log(params.toString());
-  const res = await fetch(`${API_URL}/api/map/stations/sort?${params.toString()}`);
+  const res = await fetch(`${API_URL}/map/stations/sort?${params.toString()}`);
   console.log(res);
   const data = await res.json();
 

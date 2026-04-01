@@ -190,6 +190,8 @@
   position: absolute;
   bottom: 20px;
   right: 10px;
+  
+  cursor: pointer;
 }
 
 .dir-icon {

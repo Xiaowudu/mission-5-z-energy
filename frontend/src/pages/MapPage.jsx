@@ -28,9 +28,10 @@ function MapPage() {
   const [selectedStation, setSelectedStation] = useState(null);
   const [currentLocation, setCurrentLocation] = useState({lat: -36.85, lng: 174.76});
   const [stationPos, setStationPos] = useState(convertToPos(stations, selectedFuels[0].toLowerCase().split(" ")[0]));
+  const [start, setStart] = useState(null);
+  const [destination, setDestination] = useState(null);
 
   const location = useLocation();
-
   useEffect(() => {
     if (location?.state?.services) {
       const fuels = location.state.services.filter(item =>
@@ -48,6 +49,11 @@ function MapPage() {
         const stationsPos = convertToPos(location.state.results, fuelType);
         setStationPos(stationsPos);
       }
+    }
+
+    if(location.state?.startLocation && location.state.destination) {
+      setStart(location.state.startLocation);
+      setDestination(location.state.destination);
     }
   }, [location?.state]); // run only when services change
 
@@ -110,7 +116,7 @@ function MapPage() {
           )}
         </div>
         <div className="map-container">  
-          <NewMap onClickMarker={handleMarkerClick} stations={stationPos} setLocation={setCurrentLocation}></NewMap>
+          <NewMap onClickMarker={handleMarkerClick} stations={stationPos} setLocation={setCurrentLocation} startLocation={start} destination={destination}></NewMap>
         </div>
 
       </div>
