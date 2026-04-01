@@ -110,6 +110,13 @@ VITE_GOOGLE_MAPS_API_KEY=YOUR_GOOGLE_MAPS_API_KEY
 
 You may also need a Google Maps key depending on how the map was implemented in the frontend. If the map is not loading, check the codebase for the required env var name and add it to `frontend/.env`.
 
+## Seed data to MongoDB
+
+```
+cd backend
+node ./src/seed/Cli.js seed
+```
+
 ## Run the project
 
 You need two terminals open.
