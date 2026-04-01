@@ -46,7 +46,7 @@
 .modalMessage {
   font-size: 16px;
   color: var(--z-navy);
-  font-family: "Courier New", monospace;
+  font-family: "Calibri", sans-serif;
   line-height: 1.6;
   margin-bottom: 8px;
 }
@@ -55,7 +55,7 @@
 .modalWarning {
   font-size: 15px;
   color: #d40e0e;
-  font-family: "Courier New", monospace;
+  font-family: "Calibri", sans-serif;
   font-weight: 600;
   margin-bottom: 32px;
 }
@@ -76,7 +76,7 @@
   background: transparent;
   color: var(--z-navy);
   font-size: 14px;
-  font-family: "Courier New", monospace;
+  font-family: "Calibri", sans-serif;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -97,7 +97,7 @@
   background: var(--z-orange);
   color: var(--z-white);
   font-size: 14px;
-  font-family: "Courier New", monospace;
+  font-family: "Calibri", sans-serif;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
