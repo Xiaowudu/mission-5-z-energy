@@ -24,7 +24,7 @@ const SERVICES = [
   },
   {
     id: "ZX95 Unleaded Premium",
-    label: "ZX95 Unleaded Premium",
+    label: "ZX95 Premium",
     img: zx95,
     fuelClass: styles.fuel95,
   },
@@ -59,7 +59,6 @@ export default function ServiceSelector({ selected, onToggle, locationSet }) {
           const isSelected = selected.includes(service.id);
           const isDisabled = !locationSet;
 
-          // Build className string using CSS Module references
           const classes = [
             styles.serviceBtn,
             service.fuelClass || "",
@@ -78,11 +77,13 @@ export default function ServiceSelector({ selected, onToggle, locationSet }) {
                 isDisabled ? "Please enter a location first" : service.label
               }
             >
-              <img
-                src={service.img}
-                alt={service.label}
-                className={styles.serviceIconImg}
-              />
+              <div className={styles.serviceIconWrapper}>
+                <img
+                  src={service.img}
+                  alt={service.label}
+                  className={styles.serviceIconImg}
+                />
+              </div>
               <span className={styles.serviceLabel}>{service.label}</span>
             </button>
           );
