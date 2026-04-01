@@ -17,3 +17,15 @@ export const SERVICE_TYPES = [
   "ATM", 
   "Truck Shop"
 ];
+
+export const SORT_MAPPING = {
+  "Lowest Price": "price",
+  "Best Reviews": "reviews",
+  "Closest": "distance"
+};
+
+export const FUEL_TYPE_MAPPING = {
+  "Z91 Unleaded": "z91",
+  "ZX95 Unleaded Premium": "zx95",
+  "Z Diesel": "diesel"
+};
