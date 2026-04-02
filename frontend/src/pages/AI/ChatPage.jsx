@@ -4,6 +4,7 @@ import zinaCharacter from "../../assets/zina-character.png";
 import micIcon from "../../assets/Mic icon.png";
 import sendIcon from "../../assets/Sent.png";
 import { useVoice } from "../../hooks/useVoice";
+import { FaVolumeUp } from "react-icons/fa";
 import goBackIcon from "../../assets/Go back.png";
 import "./ChatPage.css";
 
@@ -138,7 +139,7 @@ export default function ChatPage() {
                       <img
                         src={goBackIcon}
                         alt="Go Back"
-                        style={{ width: "116px", height: "87px" }}
+                        style={{ width: "95px", height: "72px" }}
                       />
                     </button>
                   )}
@@ -153,6 +154,32 @@ export default function ChatPage() {
                       flexShrink: 0,
                     }}
                   />
+                  {msg.sender === "bot" && (
+                    <button
+                      onClick={() => speaking ? stopSpeaking() : speak(msg.text)}
+                      style={{
+                        background: speaking ? "#FF6600" : "#E4E3ED",
+                        border: "1px solid #ddd",
+                        borderRadius: "50%",
+                        width: "36px",
+                        height: "36px",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        alignSelf: "center",
+                        transition: "all 0.2s",
+                      }}
+                    >
+                      <FaVolumeUp
+                        style={{
+                          fontSize: "16px",
+                          animation: speaking ? "pulse 1s infinite" : "none",
+                          color: speaking ? "white" : "#333",
+                        }}
+                      />
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -180,38 +207,6 @@ export default function ChatPage() {
                   <strong>{msg.sender === "user" ? "You" : "Zina"}:</strong>{" "}
                   {msg.text}
                 </div>
-
-                {msg.sender === "bot" && (
-                  <button
-                    onClick={() =>
-                      speaking ? stopSpeaking() : speak(msg.text)
-                    }
-                    style={{
-                      alignSelf: "flex-start",
-                      background: speaking ? "#FF6600" : "#E4E3ED",
-                      border: "1px solid #ddd",
-                      borderRadius: "20px",
-                      padding: "6px 12px",
-                      cursor: "pointer",
-                      fontSize: "12px",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      color: speaking ? "white" : "#333",
-                      transition: "all 0.2s",
-                    }}
-                    onMouseEnter={(e) => {
-                      if (!speaking)
-                        e.currentTarget.style.background = "#e0e0e0";
-                    }}
-                    onMouseLeave={(e) => {
-                      if (!speaking)
-                        e.currentTarget.style.background = "#E4E3ED";
-                    }}
-                  >
-                    {speaking ? "Stop" : "Listen"}
-                  </button>
-                )}
               </div>
             </div>
           ))}

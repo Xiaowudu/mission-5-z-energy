@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { useNavigate } from "react-router-dom";
 import {
   FaGasPump,
@@ -11,11 +11,8 @@ import {
   FaInstagram,
   FaLinkedinIn,
 } from "react-icons/fa";
-
 import googlePlay from "../assets/google-store-download.png";
 import appStore from "../assets/store-download.png";
-import zLogo from "../assets/z-logo.png";
-
 import "./Footer.css";
 
 const NAV_LINKS = [
@@ -71,7 +68,6 @@ const SOCIAL_LINKS = [
 
 function Footer() {
   const navigate = useNavigate();
-
   return (
     <footer className="footer">
       <div className="footer-nav">
@@ -86,7 +82,6 @@ function Footer() {
           </button>
         ))}
       </div>
-
       <div className="footer-social">
         {SOCIAL_LINKS.map((link) => (
           <a
@@ -100,9 +95,7 @@ function Footer() {
           </a>
         ))}
       </div>
-
-      {/* App Store Badges */}
-      <div style={{ display: "flex", gap: "12px", marginBottom: "30px" }}>
+      <div className="footer-apps">
         <a
           href="https://play.google.com"
           target="_blank"
@@ -111,7 +104,7 @@ function Footer() {
           <img
             src={googlePlay}
             alt="Get it on Google Play"
-            style={{ height: "40px", borderRadius: "7px" }}
+            className="app-badge"
           />
         </a>
         <a
@@ -122,73 +115,27 @@ function Footer() {
           <img
             src={appStore}
             alt="Download on App Store"
-            style={{ height: "40px", borderRadius: "7px" }}
+            className="app-badge"
           />
         </a>
       </div>
-
-      {/* Footer Links */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "12px",
-          marginBottom: "30px",
-        }}
-      >
+      <div className="footer-legal">
         {[
           "Privacy",
           "Terms of use",
           "Fuel Safety Data Sheets",
           "Investor relations",
         ].map((link) => (
-          <a
-            key={link}
-            href="#"
-            style={{
-              color: "white",
-              textDecoration: "none",
-              fontSize: "14px",
-              fontFamily: "monospace",
-            }}
-          >
+          <a key={link} href="#" className="footer-legal-link">
             {link}
           </a>
         ))}
       </div>
-
-      {/* Copyright */}
-      <div
-        style={{
-          borderTop: "1px solid rgba(255,255,255,0.1)",
-          paddingTop: "16px",
-          display: "flex",
-          alignItems: "center",
-          gap: "12px",
-        }}
-      >
-        <img
-          src={zLogo}
-          alt="Z Energy"
-          style={{
-            width: "32px",
-            height: "32px",
-            borderRadius: "50%",
-            objectFit: "cover",
-          }}
-        />
-        <p
-          style={{
-            margin: 0,
-            fontSize: "12px",
-            color: "rgba(255,255,255,0.7)",
-          }}
-        >
-          © Z Energy Limited. All trademarks are used under license.
-        </p>
-      </div>
+      <p className="footer-copyright">
+        © Z Energy Limited. All trademarks are used under license.
+      </p>
     </footer>
   );
 }
 
-export default Footer
+export default Footer;

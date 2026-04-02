@@ -1,6 +1,6 @@
 .chat-input-bar {
   background: linear-gradient(to right, #F26522, #F68C1E, #FFD503);
-  padding: 16px 20px;
+  padding: 66px 20px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -10,7 +10,7 @@
 .chat-input-wrapper {
   width: 60%;
   max-width: 1049px;
-  height: 75px;
+  height: 48px;
   display: flex;
   align-items: center;
   border: 3px solid #1E196A;
