@@ -15,6 +15,8 @@ import trailerhire from "../../assets/services/trailer.png";
 import truckstop from "../../assets/services/truckstop.png";
 import styles from "../../pages/StationFinderPage.module.css";
 
+// id exactly matches the service strings in stationData.js so the backend $all filter works correctly
+// fuelClass applies fuel-specific colours from CSS Modules
 const SERVICES = [
   {
     id: "Z91 Unleaded",
@@ -48,6 +50,10 @@ const SERVICES = [
   { id: "Truck Stop", label: "Truck Stop", img: truckstop },
 ];
 
+// Props:
+// selected    — array of currently selected service ids
+// onToggle    — function to add/remove a service from the selected array
+// locationSet — disables all buttons until location is entered
 export default function ServiceSelector({ selected, onToggle, locationSet }) {
   return (
     <div className={styles.serviceSelector}>
@@ -57,8 +63,12 @@ export default function ServiceSelector({ selected, onToggle, locationSet }) {
       <div className={styles.serviceGrid}>
         {SERVICES.map((service) => {
           const isSelected = selected.includes(service.id);
+
+          // All buttons disabled until location is entered
           const isDisabled = !locationSet;
 
+          // Dynamically builds className based on current button state ***
+          // filter(Boolean) removes empty strings before joining
           const classes = [
             styles.serviceBtn,
             service.fuelClass || "",
@@ -72,6 +82,7 @@ export default function ServiceSelector({ selected, onToggle, locationSet }) {
             <button
               key={service.id}
               className={classes}
+              // Blocks click ability when disabled
               onClick={() => !isDisabled && onToggle(service.id)}
               title={
                 isDisabled ? "Please enter a location first" : service.label
