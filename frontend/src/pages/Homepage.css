@@ -9,6 +9,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 80%;
+  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
 }
 
 .hero-overlay {
@@ -89,12 +90,13 @@
   font-weight: 400;
   letter-spacing: 6px;
   word-spacing: 15px;
-  margin: -100px -40px 40px -40px;
+  margin-top: 50px;
+  margin-bottom: -30px;
 }
 
 .most-of-z {
   background: #fff;
-  padding: 100px 0px
+  padding: 30px 0px 30px 0px;
 }
 
 
@@ -103,11 +105,11 @@
   color: #F26522;
   font-family: 'Calibri', sans-serif;
   font-size: 30px;
-  font-weight: 400;
+  font-weight: 500;
   text-align: center;
-  margin-bottom: 16px;
   letter-spacing: 2px;
-  padding-top: 50px;
+  word-spacing: 15px;
+  padding-bottom: 30px;
 }
 
 .most-of-z-text {
@@ -157,7 +159,7 @@
   gap: 10px;
   letter-spacing: 1.2px;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-  /* transition: background-color 0.3s ease, transform 0.1s ease; */
+  transition: background-color 0.3s ease, transform 0.1s ease;
 }
 
 .service-btn-home:hover {
@@ -369,14 +371,16 @@
 
   .most-of-z-subtitle {
     font-size: 20px;
-    text-align: right;
+    text-align: center;
     padding: 0 24px;
+    margin-top: 20px;
   }
 
   .most-of-z-text {
     font-size: 18px;
-    text-align: right;
+    text-align: center;
     padding: 0 24px;
+    margin-top: 20px;
   }
 
   .services {
@@ -388,8 +392,9 @@
     font-size: 17px;
     width: 100%;
     grid-template-columns: auto 1fr auto;
-    justify-content: space-between;
+    /* justify-content: space-between; */
     padding: 15px; 
+    align-items: center;
   }
 
   .service-btn-home span {
