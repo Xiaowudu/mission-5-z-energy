@@ -204,7 +204,7 @@ const handleSubmit = async () => {
         </label>
         <input
           type="text"
-          placeholder="Enter city..."
+          placeholder="e.g. Auckland Airport"
           value={formData.startLocation}
           onChange={(e) => handleInputChange("startLocation", e.target.value)}
           style={{
@@ -232,7 +232,7 @@ const handleSubmit = async () => {
         </label>
         <input
           type="text"
-          placeholder="Enter city..."
+          placeholder="e.g. Sky Tower, Auckland"
           value={formData.destination}
           onChange={(e) => handleInputChange("destination", e.target.value)}
           style={{
