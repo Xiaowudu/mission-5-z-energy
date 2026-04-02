@@ -2,6 +2,7 @@
 import { useNavigate } from "react-router-dom";
 import zinaCharacter from "../../assets/zina-character.png";
 import CustomCalendar from "../../components/ui/CustomCalendar";
+import { FaSpinner } from "react-icons/fa";
 
 
 export default function BriefFormPage() {
@@ -111,6 +112,7 @@ const handleSubmit = async () => {
 
   // Form view
   return (
+    <>
     <div
       style={{
         maxWidth: 1000,
@@ -202,7 +204,7 @@ const handleSubmit = async () => {
         </label>
         <input
           type="text"
-          placeholder="Enter city..."
+          placeholder="e.g. Auckland Airport"
           value={formData.startLocation}
           onChange={(e) => handleInputChange("startLocation", e.target.value)}
           style={{
@@ -230,7 +232,7 @@ const handleSubmit = async () => {
         </label>
         <input
           type="text"
-          placeholder="Enter city..."
+          placeholder="e.g. Sky Tower, Auckland"
           value={formData.destination}
           onChange={(e) => handleInputChange("destination", e.target.value)}
           style={{
@@ -405,9 +407,21 @@ const handleSubmit = async () => {
             fontWeight: "bold",
           }}
         >
-          {loading ? "Creating..." : "Create Road Plan"}
+          {loading ? (
+            <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+              <FaSpinner style={{ animation: "spin 1s linear infinite" }} />
+              Creating...
+            </span>
+          ) : "Create Road Plan"}
         </button>
       </div>
     </div>
+    <style>{`
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    `}</style>
+    </>
   );
 }

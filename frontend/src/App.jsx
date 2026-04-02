@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Homepage from "./pages/Homepage";
@@ -8,9 +8,12 @@ import BriefFormPage from "./pages/AI/BriefFormPage";
 import Zina from './components/Zina'
 import StationFinderPage from './pages/StationFinderPage'
 
-function App() {
+function AppContent() {
+  const location = useLocation();
+  const hideZina = ['/ai/chat', '/ai/brief'].includes(location.pathname);
+
   return (
-    <BrowserRouter>
+    <>
       <Header />
       <Routes>
         <Route path="/" element={<Homepage />} />
@@ -19,8 +22,16 @@ function App() {
         <Route path="/ai/chat" element={<ChatPage />} />
         <Route path="/ai/brief" element={<BriefFormPage />} />
       </Routes>
-      <Zina />
+      {!hideZina && <Zina />}
       <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

@@ -4,7 +4,10 @@ import zinaCharacter from "../../assets/zina-character.png";
 import micIcon from "../../assets/Mic icon.png";
 import sendIcon from "../../assets/Sent.png";
 import { useVoice } from "../../hooks/useVoice";
+import { FaVolumeUp } from "react-icons/fa";
 import goBackIcon from "../../assets/Go back.png";
+import "./ChatPage.css";
+
 export default function ChatPage() {
   const [messages, setMessages] = useState([
     {
@@ -14,7 +17,6 @@ export default function ChatPage() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [activeFilter, setActiveFilter] = useState(null);
 
   const stripMarkdown = (text) =>
     text
@@ -24,10 +26,10 @@ export default function ChatPage() {
       .replace(/^[*-] /gm, "")
       .replace(/^\d+\. /gm, "")
       .trim();
-  const navigate = useNavigate();
 
+  const navigate = useNavigate();
   const messagesEndRef = useRef(null);
-  const inputRef = useRef(null); 
+  const inputRef = useRef(null);
 
   const {
     speak,
@@ -39,31 +41,20 @@ export default function ChatPage() {
     isSupported,
   } = useVoice();
 
-  const filters = [
-    "Find a Z station",
-    "Locations",
-    "Rewards & Promotions",
-    "For Business",
-    "About Z",
-  ];
-
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
   const handleSend = async () => {
     if (!input.trim()) return;
-
     if (input.toLowerCase().includes("create plan")) {
       navigate("/ai/brief");
       return;
     }
-
     const userMessage = { sender: "user", text: input };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setLoading(true);
-
     try {
       const API_URL =
         import.meta.env.VITE_API_URL || "http://localhost:5010/api";
@@ -72,7 +63,6 @@ export default function ChatPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: input }),
       });
-
       const data = await response.json();
       const botMessage = { sender: "bot", text: stripMarkdown(data.response) };
       setMessages((prev) => [...prev, botMessage]);
@@ -84,7 +74,7 @@ export default function ChatPage() {
       ]);
     } finally {
       setLoading(false);
-      inputRef.current?.focus(); // ← ADD THIS
+      inputRef.current?.focus();
     }
   };
 
@@ -101,320 +91,220 @@ export default function ChatPage() {
   return (
     <div
       style={{
-        minHeight: "unset",
         display: "flex",
         flexDirection: "column",
         background: "#FFFFFF",
       }}
     >
-      {/* Main Content */}
+      {/* Chat Messages */}
       <div
         style={{
           maxWidth: "1200px",
           width: "100%",
           margin: "0 auto",
-          padding: "20px 0",
-          flex: 1,
+          padding: "20px",
         }}
       >
-        {/* Chat Container */}
-        <div
-          style={{
-            background: "#fff",
-            overflow: "hidden",
-            marginBottom: "20px",
-          }}
-        >
-          {/* Chat Messages */}
-          <div
-            style={{
-              flex: 1,
-              overflowY: "auto",
-              padding: "20px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "16px",
-            }}
-          >
-            {messages.map((msg, i) => (
-              <div
-                key={i}
-                style={{
-                  display: "flex",
-                  gap: "12px",
-                  alignItems: "flex-start",
-                  flexDirection: msg.sender === "user" ? "row-reverse" : "row",
-                }}
-              >
-                {msg.sender === "bot" && (
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      gap: "4px",
-                    }}
-                  >
-                    {i === 0 && (
-                      <button
-                        onClick={() => navigate(-1)}
-                        style={{
-                          background: "transparent",
-                          border: "none",
-                          cursor: "pointer",
-                          padding: 0,
-                        }}
-                      >
-                        <img
-                          src={goBackIcon}
-                          alt="Go Back"
-                          style={{ width: "60px", height: "45px" }}
-                        />
-                      </button>
-                    )}
-                    <img
-                      src={zinaCharacter}
-                      alt="Zina"
-                      style={{
-                        width: "140px",
-                        height: "140px",
-                        borderRadius: "0",
-                        objectFit: "contain",
-                        flexShrink: 0,
-                      }}
-                    />
-                  </div>
-                )}
-
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          {messages.map((msg, i) => (
+            <div
+              key={i}
+              style={{
+                display: "flex",
+                gap: "12px",
+                alignItems: "flex-start",
+                flexDirection: msg.sender === "user" ? "row-reverse" : "row",
+              }}
+            >
+              {msg.sender === "bot" && (
                 <div
                   style={{
                     display: "flex",
-                    flexDirection: "column",
-                    gap: "8px",
-                    maxWidth: "70%",
+                    flexDirection: "row",
+                    alignItems: "flex-end",
+                    gap: "4px",
                   }}
                 >
-                  <div
-                    className={msg.sender === "bot" ? "bot-bubble" : ""}
-                    style={{
-                      padding: "12px 16px",
-                      borderRadius: "7px",
-                      position: "relative",
-                      background: msg.sender === "user" ? "#4B0082" : "#E4E3ED",
-                      border:
-                        msg.sender === "bot" ? "3px solid #1E196A" : "none",
-                      color: msg.sender === "user" ? "#fff" : "#333",
-                      lineHeight: 1.5,
-                      whiteSpace: "pre-line",
-                    }}
-                  >
-                    <strong>{msg.sender === "user" ? "You" : "Zina"}:</strong>{" "}
-                    {msg.text}
-                  </div>
-
-                  {msg.sender === "bot" && (
+                  {i === 0 && (
                     <button
-                      onClick={() =>
-                        speaking ? stopSpeaking() : speak(msg.text)
-                      }
+                      onClick={() => navigate(-1)}
                       style={{
-                        alignSelf: "flex-start",
-                        background: speaking ? "#FF6600" : "#E4E3ED",
-                        border: "1px solid #ddd",
-                        borderRadius: "20px",
-                        padding: "6px 12px",
+                        background: "transparent",
+                        border: "none",
                         cursor: "pointer",
-                        fontSize: "12px",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        color: speaking ? "white" : "#333",
-                        transition: "all 0.2s",
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!speaking)
-                          e.currentTarget.style.background = "#e0e0e0";
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!speaking)
-                          e.currentTarget.style.background = "#E4E3ED";
+                        padding: 0,
+                        alignSelf: "flex-start",
                       }}
                     >
-                      {speaking ? "Stop" : "Listen"}
+                      <img
+                        src={goBackIcon}
+                        alt="Go Back"
+                        style={{ width: "95px", height: "72px" }}
+                      />
+                    </button>
+                  )}
+                  <img
+                    src={zinaCharacter}
+                    alt="Zina"
+                    style={{
+                      width: "120px",
+                      height: "120px",
+                      borderRadius: "0",
+                      objectFit: "contain",
+                      flexShrink: 0,
+                    }}
+                  />
+                  {msg.sender === "bot" && (
+                    <button
+                      onClick={() => speaking ? stopSpeaking() : speak(msg.text)}
+                      style={{
+                        background: speaking ? "#FF6600" : "#E4E3ED",
+                        border: "1px solid #ddd",
+                        borderRadius: "50%",
+                        width: "36px",
+                        height: "36px",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        alignSelf: "center",
+                        transition: "all 0.2s",
+                      }}
+                    >
+                      <FaVolumeUp
+                        style={{
+                          fontSize: "16px",
+                          animation: speaking ? "pulse 1s infinite" : "none",
+                          color: speaking ? "white" : "#333",
+                        }}
+                      />
                     </button>
                   )}
                 </div>
-              </div>
-            ))}
+              )}
 
-            {loading && (
               <div
                 style={{
                   display: "flex",
-                  gap: "12px",
-                  alignItems: "flex-start",
+                  flexDirection: "column",
+                  gap: "8px",
+                  maxWidth: "70%",
                 }}
               >
-                <img
-                  src={zinaCharacter}
-                  alt="Zina"
-                  style={{
-                    width: "140px",
-                    height: "140px",
-                    borderRadius: "0",
-                    objectFit: "contain",
-                  }}
-                />
                 <div
-                  className="bot-bubble"
+                  className={msg.sender === "bot" ? "bot-bubble" : ""}
                   style={{
                     padding: "12px 16px",
                     borderRadius: "7px",
                     position: "relative",
-                    background: "#E4E3ED",
-                    border: "1px solid #1E196A",
-                    color: "#666",
+                    background: msg.sender === "user" ? "#4B0082" : "#E4E3ED",
+                    border: msg.sender === "bot" ? "3px solid #1E196A" : "none",
+                    color: msg.sender === "user" ? "#fff" : "#333",
+                    lineHeight: 1.5,
+                    whiteSpace: "pre-line",
                   }}
                 >
-                  Zina is typing...
+                  <strong>{msg.sender === "user" ? "You" : "Zina"}:</strong>{" "}
+                  {msg.text}
                 </div>
               </div>
-            )}
+            </div>
+          ))}
 
-            {/* Auto-scroll anchor */}
-            <div ref={messagesEndRef} />
-          </div>
+          {loading && (
+            <div
+              style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}
+            >
+              <img
+                src={zinaCharacter}
+                alt="Zina"
+                style={{
+                  width: "120px",
+                  height: "120px",
+                  objectFit: "contain",
+                }}
+              />
+              <div
+                className="bot-bubble"
+                style={{
+                  padding: "12px 16px",
+                  borderRadius: "7px",
+                  position: "relative",
+                  background: "#E4E3ED",
+                  border: "1px solid #1E196A",
+                  color: "#666",
+                }}
+              >
+                Zina is typing...
+              </div>
+            </div>
+          )}
 
-          {/* Input Bar */}
+          <div ref={messagesEndRef} />
+        </div>
+      </div>
+
+      {/* Input Bar */}
+      <div className="chat-input-bar">
+        <div
+          className="chat-input-wrapper"
+          style={{ background: listening ? "#f0f0f0" : "#F8F8F8" }}
+        >
+          <input
+            type="text"
+            className="chat-input"
+            ref={inputRef}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyPress={(e) => e.key === "Enter" && handleSend()}
+            placeholder={listening ? "Listening..." : "Ask anything"}
+            disabled={loading || listening}
+          />
+          {isSupported && (
+            <button
+              onClick={handleVoiceInput}
+              disabled={loading}
+              style={{
+                background: listening ? "#4B0082" : "transparent",
+                border: "none",
+                cursor: loading ? "not-allowed" : "pointer",
+                display: "flex",
+                alignItems: "center",
+                animation: listening ? "pulse 1.5s infinite" : "none",
+              }}
+            >
+              <img src={micIcon} alt="microphone" width="28" height="28" />
+            </button>
+          )}
           <div
             style={{
-              background:
-                "linear-gradient(to right, #F26522, #F68C1E, #FFD503)",
-              padding: "16px 20px",
-              margin: "0 -20px",
-              width: "calc(100% + 40px)",
+              width: "1px",
+              height: "24px",
+              backgroundColor: "#1E196A",
+              margin: "0 6px",
+              opacity: 0.4,
+            }}
+          />
+          <button
+            onClick={handleSend}
+            disabled={loading}
+            style={{
+              background: "transparent",
+              border: "none",
+              cursor: loading ? "not-allowed" : "pointer",
               display: "flex",
-              justifyContent: "center",
               alignItems: "center",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                width: "100%",
-              }}
-            >
-              <div style={{
-                flex: 1,
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                border: "2px solid #1E196A",
-                borderRadius: "25px",
-                background: listening ? "#f0f0f0" : "white",
-                padding: "4px 12px",
-              }}>
-                <input
-                  type="text"
-                  className="chat-input"
-                  ref={inputRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyPress={(e) => e.key === "Enter" && handleSend()}
-                  placeholder={listening ? "Listening..." : "Ask anything"}
-                  disabled={loading || listening}
-                  style={{
-                    flex: 1,
-                    width: "100%",
-                    minWidth: 0,
-                    padding: "8px 8px",
-                    border: "none",
-                    outline: "none",
-                    fontSize: "14px",
-                    color: "#333",
-                    background: "transparent",
-                  }}
-                />
-                {isSupported && (
-                  <button
-                    onClick={handleVoiceInput}
-                    disabled={loading}
-                    style={{
-                      background: listening ? "#4B0082" : "transparent",
-                      border: "none",
-                      cursor: loading ? "not-allowed" : "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      animation: listening ? "pulse 1.5s infinite" : "none",
-                    }}
-                    title="Click to speak"
-                  >
-                    <img src={micIcon} alt="microphone" width="28" height="28" />
-                  </button>
-                )}
-                <div style={{
-                  width: "1px",
-                  height: "24px",
-                  backgroundColor: "#1E196A",
-                  margin: "0 6px",
-                  opacity: 0.4,
-                }} />
-                <button
-                  onClick={handleSend}
-                  disabled={loading}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    cursor: loading ? "not-allowed" : "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                >
-                  <img src={sendIcon} alt="send" width="28" height="28" />
-                </button>
-              </div>
-            </div>
-          </div>
-          {/* Filter Buttons */}
-          <div
-            style={{
-              display: "flex",
-              gap: "12px",
-              flexWrap: "wrap",
-              justifyContent: "center",
-            }}
-          >
-            {filters.map((filter) => (
-              <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                style={{
-                  padding: "10px 20px",
-                  border: `2px solid ${activeFilter === filter ? "#FF6600" : "#ddd"}`,
-                  background: activeFilter === filter ? "#FFF5F0" : "white",
-                  color: activeFilter === filter ? "#FF6600" : "#333",
-                  borderRadius: "20px",
-                  cursor: "pointer",
-                  fontSize: "13px",
-                  fontWeight: activeFilter === filter ? "bold" : "normal",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
+            <img src={sendIcon} alt="send" width="28" height="28" />
+          </button>
         </div>
       </div>
+
       <style>{`
         @keyframes pulse {
           0%, 100% { transform: scale(1); }
           50% { transform: scale(1.1); }
-        }
-        .chat-input::placeholder {
-          color: #A29C9C;
         }
         .bot-bubble::before {
           content: "";
