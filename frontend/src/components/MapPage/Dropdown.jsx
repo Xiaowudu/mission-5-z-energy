@@ -4,6 +4,9 @@ const FilterButtonMultiSelectPopup = ({ label, options, open, setOpen, selected,
   const isOpen = open === label;
   const toggleOption = (option) => {
     if (selected.includes(option)) {
+      if (selected.length === 1) {
+      return; // do nothing
+      }
       setSelected(selected.filter(item => item !== option));
     } else {
       setSelected([...selected, option]);
