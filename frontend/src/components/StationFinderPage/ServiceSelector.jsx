@@ -13,16 +13,27 @@ import lpg from "../../assets/services/lpg.png";
 import paybyplate from "../../assets/services/paybyplate.png";
 import trailerhire from "../../assets/services/trailer.png";
 import truckstop from "../../assets/services/truckstop.png";
+import styles from "../../pages/StationFinderPage.module.css";
 
 const SERVICES = [
-  { id: "Z91 Unleaded", label: "Z91 Unleaded", img: z91, fuelClass: "fuel-91" },
+  {
+    id: "Z91 Unleaded",
+    label: "Z91 Unleaded",
+    img: z91,
+    fuelClass: styles.fuel91,
+  },
   {
     id: "ZX95 Unleaded Premium",
-    label: "ZX95 Unleaded Premium",
+    label: "ZX95 Premium",
     img: zx95,
-    fuelClass: "fuel-95",
+    fuelClass: styles.fuel95,
   },
-  { id: "Z Diesel", label: "Z Diesel", img: zdiesel, fuelClass: "fuel-diesel" },
+  {
+    id: "Z Diesel",
+    label: "Z Diesel",
+    img: zdiesel,
+    fuelClass: styles.fuelDiesel,
+  },
   { id: "Pay by Plate", label: "Pay by Plate", img: paybyplate },
   { id: "24/7 Pay at Pump", label: "24/7 Pay at Pump", img: payatpump },
   { id: "EV Charging", label: "EV Charging", img: ev },
@@ -39,20 +50,20 @@ const SERVICES = [
 
 export default function ServiceSelector({ selected, onToggle, locationSet }) {
   return (
-    <div className="service-selector">
+    <div className={styles.serviceSelector}>
       <h2>2. What do you need?</h2>
       <p>You may select multiple options</p>
 
-      <div className="service-grid">
+      <div className={styles.serviceGrid}>
         {SERVICES.map((service) => {
           const isSelected = selected.includes(service.id);
           const isDisabled = !locationSet;
 
           const classes = [
-            "service-btn",
+            styles.serviceBtn,
             service.fuelClass || "",
-            isSelected && !isDisabled ? "selected" : "",
-            isDisabled ? "disabled" : "",
+            isSelected && !isDisabled ? styles.selected : "",
+            isDisabled ? styles.disabled : "",
           ]
             .filter(Boolean)
             .join(" ");
@@ -66,12 +77,14 @@ export default function ServiceSelector({ selected, onToggle, locationSet }) {
                 isDisabled ? "Please enter a location first" : service.label
               }
             >
-              <img
-                src={service.img}
-                alt={service.label}
-                className="service-icon-img"
-              />
-              <span className="service-label">{service.label}</span>
+              <div className={styles.serviceIconWrapper}>
+                <img
+                  src={service.img}
+                  alt={service.label}
+                  className={styles.serviceIconImg}
+                />
+              </div>
+              <span className={styles.serviceLabel}>{service.label}</span>
             </button>
           );
         })}

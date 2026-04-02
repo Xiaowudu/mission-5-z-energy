@@ -1,5 +1,5 @@
 /* Dark semi-transparent overlay covering the whole page */
-.modal-overlay {
+.modalOverlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -13,7 +13,7 @@
 }
 
 /* White modal card */
-.modal-card {
+.modalCard {
   background: var(--z-white);
   border: 2px solid var(--z-navy);
   border-radius: 16px;
@@ -24,8 +24,8 @@
   text-align: center;
 }
 
-/* X  button */
-.modal-close {
+/* X button */
+.modalClose {
   position: absolute;
   top: 14px;
   right: 18px;
@@ -38,45 +38,45 @@
   transition: color 0.18s ease;
 }
 
-.modal-close:hover {
+.modalClose:hover {
   color: var(--z-orange);
 }
 
 /* Main message text */
-.modal-message {
+.modalMessage {
   font-size: 16px;
   color: var(--z-navy);
-  font-family: "Courier New", monospace;
+  font-family: "Calibri", sans-serif;
   line-height: 1.6;
   margin-bottom: 8px;
 }
 
 /* Orange warning line */
-.modal-warning {
+.modalWarning {
   font-size: 15px;
   color: #d40e0e;
-  font-family: "Courier New", monospace;
+  font-family: "Calibri", sans-serif;
   font-weight: 600;
   margin-bottom: 32px;
 }
 
 /* Button row */
-.modal-buttons {
+.modalButtons {
   display: flex;
   justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
 }
 
-/* Leave button  */
-.modal-btn-leave {
+/* Leave button */
+.modalBtnLeave {
   padding: 12px 20px;
   border: 2px solid var(--z-navy);
   border-radius: 50px;
   background: transparent;
   color: var(--z-navy);
   font-size: 14px;
-  font-family: "Courier New", monospace;
+  font-family: "Calibri", sans-serif;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -84,20 +84,20 @@
   line-height: 1.4;
 }
 
-.modal-btn-leave:hover {
+.modalBtnLeave:hover {
   background: var(--z-navy);
   color: var(--z-white);
 }
 
-/* Stay button  */
-.modal-btn-stay {
+/* Stay button */
+.modalBtnStay {
   padding: 12px 20px;
   border: 2px solid var(--z-orange);
   border-radius: 50px;
   background: var(--z-orange);
   color: var(--z-white);
   font-size: 14px;
-  font-family: "Courier New", monospace;
+  font-family: "Calibri", sans-serif;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -105,7 +105,7 @@
   line-height: 1.4;
 }
 
-.modal-btn-stay:hover {
+.modalBtnStay:hover {
   background: var(--z-navy);
   border-color: var(--z-navy);
 }
