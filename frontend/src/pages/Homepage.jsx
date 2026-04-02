@@ -28,7 +28,6 @@ const navigate = useNavigate()
       </section>
 
       <section className="most-of-z" aria-label="Z Energy services">
-        <h2 className="most-of-z-title">Make the most of Z</h2>
         <h3 className="most-of-z-subtitle">What you need, made easy</h3>
         <p className="most-of-z-text">
           Moving furniture? Hangry for a pie and barista made coffee? Have a dirty car
@@ -56,6 +55,7 @@ const navigate = useNavigate()
             <img src={arrowIcon} alt="" aria-hidden="true" className="service-arrow" />
           </button>
         </div>
+        <h2 className="most-of-z-title">Make the most of Z</h2>
       </section>
 
       <section className="cards" aria-label="Z Energy rewards and app">
