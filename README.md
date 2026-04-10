@@ -4,6 +4,12 @@ This project is a Z Energy website experience built to help users find a Z petro
 
 The project also includes AI-powered pages that extend the experience with a Z-branded assistant.
 
+<img src="screenshots/desktop.jpg" width = 600>
+
+<img src="screenshots/mobile.jpg" height=300>
+<img src="screenshots/mobile2.jpg" height =300>
+<img src="screenshots/direction.jpg" height = 300>
+
 ## What this site does
 
 Station finder flow:
@@ -96,7 +102,7 @@ Example:
 ```env
 MONGO_URI=mongodb://localhost:27017/mission5
 AI_API_KEY=YOUR_AI_KEY_HERE
-AI_MODEL=gemini-2.5-flash
+AI_MODEL=gemini-3-flash-preview
 PORT=5010
 ```
 
@@ -174,6 +180,7 @@ Common causes:
 - `frontend/.env` has the wrong `VITE_API_URL`
 - `backend/.env` is missing `AI_API_KEY`
 - the AI key is invalid or expired
+- AI model 'Service Unavailable' (Change another gemini ai model in .env)
 
 6. Backend fails to start because MongoDB is not running
 Start MongoDB locally, or update `MONGO_URI` to a working MongoDB Atlas connection string.
