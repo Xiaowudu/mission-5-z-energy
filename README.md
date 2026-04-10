@@ -6,9 +6,7 @@ The project also includes AI-powered pages that extend the experience with a Z-b
 
 <img src="screenshots/desktop.jpg" width = 600>
 
-<img src="screenshots/mobile.jpg" height=300>
-<img src="screenshots/mobile2.jpg" height =300>
-<img src="screenshots/direction.jpg" height = 300>
+<img src="screenshots/mobile.jpg" height=300><img src="screenshots/mobile2.jpg" height =300><img src="screenshots/direction.jpg" height = 300>
 
 ## What this site does
 
